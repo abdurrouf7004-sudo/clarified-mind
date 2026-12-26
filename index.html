@@ -3,345 +3,921 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clarified Mind — Library, Discussions & Reading Challenges</title>
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="apple-touch-icon" href="/logo.png">
-  <meta name="theme-color" content="#b31919">
+  <title>Clarified Mind — Reading, Articles & Community</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#121210" />
   <style>
     :root {
-      --bg: #0c0c0c;
-      --surface: #151515;
-      --border: #2a2a2a;
-      --cream: #f0e6d2;
-      --muted: #b5aa98;
-      --crimson: #b31919;
-      --crimson-hover: #d12222;
+      --bg: #121210;
+      --surface: #1b1a17;
+      --surface-2: #24221d;
+      --border: #333029;
+      --text: #f3eee3;
+      --muted: #a69f92;
+      --accent: #c99a4a;
+      --accent-hover: #ddb060;
+      --accent-soft: rgba(201, 154, 74, 0.14);
+      --accent-border: rgba(201, 154, 74, 0.35);
+      --radius: 12px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background: var(--bg);
-      color: var(--cream);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     /* Header */
     header {
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
       position: sticky;
       top: 0;
-      background: rgba(12, 12, 12, 0.95);
-      backdrop-filter: blur(6px);
-      z-index: 10;
+      z-index: 100;
+      background: rgba(18, 18, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: bold; letter-spacing: 0.5px; }
-    .brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
-    .brand span.red { color: var(--crimson); }
-    .nav-links { display: flex; gap: 18px; font-family: Arial, sans-serif; font-size: 0.9rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--cream); }
 
-    /* Hero */
-    .hero { text-align: center; padding: 72px 0 54px; border-bottom: 1px solid var(--border); }
-    .hero-tag {
-      display: inline-block;
-      font-family: Arial, sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--crimson);
-      border: 1px solid var(--crimson);
-      padding: 4px 12px;
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .auth-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      font-size: 0.88rem;
     }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15; margin-bottom: 16px; }
-    .hero h1 span { color: var(--crimson); }
-    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; font-family: Arial, sans-serif; font-size: 1rem; }
-    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
     .btn {
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      font-size: 0.92rem;
-      padding: 12px 22px;
-      border-radius: 6px;
-      display: inline-block;
-      transition: 0.2s;
-    }
-    .btn-primary { background: var(--crimson); color: #fff; }
-    .btn-primary:hover { background: var(--crimson-hover); }
-    .btn-outline { border: 1px solid var(--cream); color: var(--cream); }
-    .btn-outline:hover { background: rgba(240, 230, 210, 0.1); }
-
-    /* Sections */
-    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
-    .section-title { font-size: 1.8rem; margin-bottom: 8px; }
-    .section-sub { color: var(--muted); font-family: Arial, sans-serif; margin-bottom: 24px; font-size: 0.95rem; }
-
-    /* Search & Filters */
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--cream);
-      border-radius: 6px;
-      font-family: Arial, sans-serif;
-      font-size: 0.95rem;
-    }
-    .filter-btn {
-      padding: 10px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
-      font-family: Arial, sans-serif;
-      font-size: 0.85rem;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
     }
-    .filter-btn.active, .filter-btn:hover { border-color: var(--crimson); color: var(--cream); }
 
-    /* Grid & Cards */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #121210;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 0.82rem;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #1e1b15, #141310);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .badge {
-      font-family: Arial, sans-serif;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--crimson);
-      font-weight: bold;
-    }
-    .card h3 { font-size: 1.2rem; margin: 4px 0; }
-    .author { font-family: Arial, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-    .card p { font-family: Arial, sans-serif; font-size: 0.88rem; color: var(--muted); }
-    .card-link {
-      font-family: Arial, sans-serif;
-      font-size: 0.88rem;
-      font-weight: bold;
-      color: var(--cream);
-      border-bottom: 1px solid var(--crimson);
-      align-self: flex-start;
-      padding-bottom: 2px;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    /* Footer */
-    footer { padding: 36px 0; text-align: center; font-family: Arial, sans-serif; font-size: 0.85rem; color: var(--muted); }
+    .card:hover {
+      border-color: #4d4638;
+      transform: translateY(-2px);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: #827c71;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    /* Write Article Form */
+    .editor-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      min-height: 200px;
+      resize: vertical;
+    }
+
+    .notice-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-link-btn {
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 400px;
+      padding: 26px 24px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .auth-msg {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .auth-msg.error {
+      display: block;
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      color: #fcd34d;
+    }
+
+    .auth-msg.success {
+      display: block;
+      background: rgba(45, 138, 94, 0.16);
+      border: 1px solid rgba(45, 138, 94, 0.45);
+      color: #86efac;
+    }
+
+    .auth-switch {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .auth-switch button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 0.86rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #24221d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.55rem; }
+      .hero { padding: 24px 18px; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="container nav">
-      <div class="brand">
-        <img src="/logo.png" alt="Clarified Mind Logo" />
-        <span><span class="red">C</span>larified <span class="red">M</span>ind</span>
-      </div>
-      <div class="nav-links">
-        <a href="#library">Library</a>
-        <a href="#articles">Articles</a>
-        <a href="#community">Community</a>
-        <a href="https://www.youtube.com/@TheLoudLibrary-n6i" target="_blank">YouTube</a>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Clarified Mind" onerror="this.style.display='none'" />
+        <div>Clarified <span>Mind</span></div>
+      </a>
+
+      <div class="auth-actions">
+        <div id="authButtons">
+          <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Log in</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">Sign up</button>
+        </div>
+        <div id="userPill" class="user-pill">
+          <span id="userDisplayName">Reader</span>
+          <button class="btn btn-outline btn-sm" onclick="logoutUser()">Log out</button>
+        </div>
       </div>
     </div>
+
+    <nav class="tabs-bar" aria-label="Primary">
+      <button class="tab-btn active" data-tab="library">Library</button>
+      <button class="tab-btn" data-tab="articles">Articles</button>
+      <button class="tab-btn" data-tab="write">Write Article</button>
+      <button class="tab-btn" data-tab="community">Community</button>
+    </nav>
   </header>
 
-  <main class="container">
-    <div class="hero">
-      <div class="hero-tag">Books • Discussions • Clarity</div>
-      <h1>Read Deeply. <span>Think Clearly.</span></h1>
-      <p>
-        Clarified Mind is a home for serious readers, free book resources, late-night voice chat discussions,
-        and reading streaks built through Reader's Interaction.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://t.me/Ebookks_bot" target="_blank">Get Free eBooks (@Ebookks_bot)</a>
-        <a class="btn btn-outline" href="https://t.me/readersinteraction" target="_blank">Join Live Discussions</a>
+  <main>
+    <!-- LIBRARY TAB -->
+    <section id="tab-library" class="tab-panel active">
+      <div class="hero">
+        <h1>Read deeply. Think clearly.</h1>
+        <p>Welcome to Clarified Mind — a calm, focused space for books, read-aloud discussions, honest essays, and thinkers from the Reader's interaction community.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="switchTab('articles')">Explore Articles</button>
+          <button class="btn btn-outline" onclick="switchTab('write')">Write an Article</button>
+        </div>
       </div>
-    </div>
 
-    <section id="library">
-      <h2 class="section-title">Book Directory</h2>
-      <p class="section-sub">Search or filter below. Every book links straight to our Telegram library bot.</p>
-      <div class="controls">
-        <input id="searchBox" class="search-input" type="text" placeholder="Search by title or author..." />
-        <button class="filter-btn active" data-cat="All">All</button>
-        <button class="filter-btn" data-cat="Philosophy">Philosophy</button>
-        <button class="filter-btn" data-cat="Psychology">Psychology</button>
-        <button class="filter-btn" data-cat="Self-Improvement">Self-Improvement</button>
-        <button class="filter-btn" data-cat="Classics">Classics</button>
+      <div class="section-title">Featured Readings</div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Philosophy</span>
+          <h3>The Republic — Book I Discussion Notes</h3>
+          <p>Key arguments on justice, power, and why Socrates questions every easy definition before accepting it.</p>
+          <div class="card-meta">
+            <span>Reader's interaction</span>
+            <span>Roleplay Series</span>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">Habit</span>
+          <h3>Why One Page a Day Outperforms Binge Reading</h3>
+          <p>How daily read-and-record check-ins build sharper clarity, vocal confidence, and consistency over time.</p>
+          <div class="card-meta">
+            <span>Clarified Mind</span>
+            <span>Reading Craft</span>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">Society</span>
+          <h3>Modern Education vs. Actual Thinking</h3>
+          <p>Notes from our voice chat discussion on memorization, curiosity, and learning outside textbooks.</p>
+          <div class="card-meta">
+            <span>The Loud Library</span>
+            <span>VC Recap</span>
+          </div>
+        </article>
       </div>
-      <div class="grid" id="bookGrid"></div>
     </section>
 
-    <section id="articles">
-      <h2 class="section-title">Notes & Featured Ideas</h2>
-      <p class="section-sub">Sharp takes from our readings, essays, and The Loud Library.</p>
-      <div class="grid" id="articleGrid"></div>
+    <!-- ARTICLES TAB -->
+    <section id="tab-articles" class="tab-panel">
+      <div class="section-title">
+        <span>Community Articles</span>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('write')">+ New Article</button>
+      </div>
+      <div id="articlesList" class="grid"></div>
     </section>
 
-    <section id="community">
-      <h2 class="section-title">Join the Ecosystem</h2>
-      <p class="section-sub">Everything connects across Telegram and YouTube.</p>
+    <!-- WRITE ARTICLE TAB -->
+    <section id="tab-write" class="tab-panel">
+      <div class="section-title">Write an Article</div>
+
+      <div id="writeAuthBanner" class="notice-banner">
+        <span>Sign in to publish articles under your name on Clarified Mind.</span>
+        <button class="btn btn-primary btn-sm" onclick="openAuthModal('login')">Log in / Sign up</button>
+      </div>
+
+      <div class="editor-box">
+        <form id="articleForm">
+          <div class="form-group">
+            <label for="artTitle">Title</label>
+            <input type="text" id="artTitle" class="form-control" placeholder="Give your article a clear, sharp title..." required />
+          </div>
+          <div class="form-group">
+            <label for="artCategory">Topic</label>
+            <select id="artCategory" class="form-control">
+              <option value="Philosophy">Philosophy</option>
+              <option value="Books">Books & Reading</option>
+              <option value="Psychology">Psychology</option>
+              <option value="Society">Society & Culture</option>
+              <option value="Science">Science & Ideas</option>
+              <option value="Personal">Personal Essay</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="artBody">Article Body</label>
+            <textarea id="artBody" class="form-control" placeholder="Write your thoughts here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Publish Article</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- COMMUNITY TAB -->
+    <section id="tab-community" class="tab-panel">
+      <div class="section-title">Connect & Join the Conversation</div>
       <div class="grid">
         <div class="card">
-          <div>
-            <div class="badge">YouTube</div>
-            <h3>The Loud Library</h3>
-            <p>Reading recordings, book discussions, roleplays, and late-night thoughts.</p>
-          </div>
-          <a class="card-link" href="https://www.youtube.com/@TheLoudLibrary-n6i" target="_blank">Visit Channel →</a>
+          <span class="tag">YouTube</span>
+          <h3>The Loud Library</h3>
+          <p>Watch and listen to group discussions, daily reading recordings, roleplay sessions, and book breakdowns.</p>
+          <a href="https://www.youtube.com/results?search_query=The+Loud+Library" target="_blank" rel="noopener" class="btn btn-primary social-link-btn">Visit YouTube Channel</a>
         </div>
         <div class="card">
-          <div>
-            <div class="badge">Telegram Group</div>
-            <h3>Reader's Interaction</h3>
-            <p>Daily reading check-ins, streaks, milestones, and live voice chat debates.</p>
-          </div>
-          <a class="card-link" href="https://t.me/readersinteraction" target="_blank">Join Group →</a>
+          <span class="tag">Telegram</span>
+          <h3>Reader's interaction</h3>
+          <p>Join our daily one-page read-and-record challenge, streaks, pronunciation feedback, and live voice chats.</p>
+          <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn-outline social-link-btn">Open Telegram</a>
         </div>
         <div class="card">
-          <div>
-            <div class="badge">Telegram Channel</div>
-            <h3>Deep Primate</h3>
-            <p>Curated ideas, essays, and library drops.</p>
-          </div>
-          <a class="card-link" href="https://t.me/deepprimate_library" target="_blank">Open Channel →</a>
+          <span class="tag">Email</span>
+          <h3>Contact Clarified Mind</h3>
+          <p>Have a question, book suggestion, or feedback? Reach us directly at our official email address.</p>
+          <a href="mailto:clarifiedmind.official@gmail.com" class="btn btn-outline social-link-btn">clarifiedmind.official@gmail.com</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      © 2026 Clarified Mind. Built for curious readers.
-    </div>
+    &copy; 2026 Clarified Mind &middot; Powered by curiosity &amp; daily reading.
   </footer>
 
-  <script>
-    const BOOKS = [
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">&times;</button>
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSubtitle" class="modal-sub">Log in to your Clarified Mind account.</p>
+
+      <div id="authMessage" class="auth-msg"></div>
+
+      <form id="authForm">
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" class="form-control" placeholder="Your name" />
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" class="form-control" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group" id="passwordGroup">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="form-control" placeholder="At least 6 characters" minlength="6" />
+        </div>
+
+        <div id="forgotRow" style="text-align:right; margin:-8px 0 14px;">
+          <button type="button" onclick="setAuthMode('reset')" style="background:none;border:none;color:var(--muted);font-size:0.82rem;cursor:pointer;text-decoration:underline;">Forgot password?</button>
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width:100%;">Log in</button>
+      </form>
+
+      <div class="auth-switch" id="authSwitchText">
+        New here? <button type="button" onclick="setAuthMode('signup')">Create an account</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase Modular SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      updateProfile,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBc_5N4zhUuI_1ICslFzLUPLzp1ndTBTIY",
+      authDomain: "clarified-mind.firebaseapp.com",
+      projectId: "clarified-mind",
+      storageBucket: "clarified-mind.firebasestorage.app",
+      messagingSenderId: "197172124077",
+      appId: "1:197172124077:web:8f3e1fa6f72ac3e6eb2924",
+      measurementId: "G-WL0JG8PXD7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+
+    let currentUser = null;
+    let currentAuthMode = "login";
+
+    window.switchTab = function(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      });
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => window.switchTab(btn.dataset.tab));
+    });
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    window.openAuthModal = function(mode = "login") {
+      setAuthMode(mode);
+      document.getElementById("authModal").classList.add("open");
+    };
+
+        window.closeAuthModal = function() {
+      document.getElementById("authModal").classList.remove("open");
+      clearAuthMessage();
+    };
+
+    document.getElementById("authModal").addEventListener("click", (e) => {
+      if (e.target.id === "authModal") window.closeAuthModal();
+    });
+
+    function clearAuthMessage() {
+      const msg = document.getElementById("authMessage");
+      msg.className = "auth-msg";
+      msg.textContent = "";
+    }
+
+    function showAuthMessage(text, type = "error") {
+      const msg = document.getElementById("authMessage");
+      msg.className = "auth-msg " + type;
+      msg.textContent = text;
+    }
+
+    window.setAuthMode = function(mode) {
+      currentAuthMode = mode;
+      clearAuthMessage();
+
+      const title = document.getElementById("authTitle");
+      const sub = document.getElementById("authSubtitle");
+      const nameGroup = document.getElementById("nameGroup");
+      const passwordGroup = document.getElementById("passwordGroup");
+      const passwordInput = document.getElementById("authPassword");
+      const forgotRow = document.getElementById("forgotRow");
+      const submitBtn = document.getElementById("authSubmitBtn");
+      const switchText = document.getElementById("authSwitchText");
+
+      if (mode === "login") {
+        title.textContent = "Welcome back";
+        sub.textContent = "Log in to your Clarified Mind account.";
+        nameGroup.style.display = "none";
+        passwordGroup.style.display = "block";
+        passwordInput.required = true;
+        forgotRow.style.display = "block";
+        submitBtn.textContent = "Log in";
+        switchText.innerHTML = 'New here? <button type="button" onclick="setAuthMode(\'signup\')">Create an account</button>';
+      } else if (mode === "signup") {
+        title.textContent = "Create account";
+        sub.textContent = "Join Clarified Mind to write and save articles.";
+        nameGroup.style.display = "block";
+        passwordGroup.style.display = "block";
+        passwordInput.required = true;
+        forgotRow.style.display = "none";
+        submitBtn.textContent = "Sign up";
+        switchText.innerHTML = 'Already have an account? <button type="button" onclick="setAuthMode(\'login\')">Log in</button>';
+      } else if (mode === "reset") {
+        title.textContent = "Reset password";
+        sub.textContent = "Enter your email and we'll send you a reset link.";
+        nameGroup.style.display = "none";
+        passwordGroup.style.display = "none";
+        passwordInput.required = false;
+        forgotRow.style.display = "none";
+        submitBtn.textContent = "Send reset link";
+        switchText.innerHTML = 'Remembered it? <button type="button" onclick="setAuthMode(\'login\')">Back to Log in</button>';
+      }
+    };
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAuthMessage();
+
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const name = document.getElementById("authName").value.trim();
+      const submitBtn = document.getElementById("authSubmitBtn");
+
+      submitBtn.disabled = true;
+
+      try {
+        if (currentAuthMode === "signup") {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) {
+            await updateProfile(cred.user, { displayName: name });
+            document.getElementById("userDisplayName").textContent = name;
+          }
+          showToast("Account created! Welcome to Clarified Mind.");
+          window.closeAuthModal();
+          document.getElementById("authForm").reset();
+        } else if (currentAuthMode === "login") {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast("Logged in successfully.");
+          window.closeAuthModal();
+          document.getElementById("authForm").reset();
+        } else if (currentAuthMode === "reset") {
+          await sendPasswordResetEmail(auth, email);
+          showAuthMessage("Reset link sent! Check your inbox (and spam folder).", "success");
+        }
+      } catch (err) {
+        let friendly = err.message;
+        if (err.code === "auth/email-already-in-use") friendly = "This email is already registered. Try logging in.";
+        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") friendly = "Incorrect email or password.";
+        if (err.code === "auth/user-not-found") friendly = "No account found with this email.";
+        if (err.code === "auth/weak-password") friendly = "Password should be at least 6 characters.";
+        showAuthMessage(friendly, "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    window.logoutUser = async function() {
+      await signOut(auth);
+      showToast("Logged out.");
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const authBtns = document.getElementById("authButtons");
+      const userPill = document.getElementById("userPill");
+      const userNameEl = document.getElementById("userDisplayName");
+      const writeBanner = document.getElementById("writeAuthBanner");
+
+      if (user) {
+        authBtns.style.display = "none";
+        userPill.style.display = "flex";
+        userNameEl.textContent = user.displayName || user.email.split("@")[0];
+        writeBanner.style.display = "none";
+      } else {
+        authBtns.style.display = "flex";
+        userPill.style.display = "none";
+        writeBanner.style.display = "flex";
+      }
+    });
+
+    const defaultArticles = [
       {
-        title: "The Republic",
-        author: "Plato",
+        title: "Why Clarity Matters More Than Information",
         category: "Philosophy",
-        summary: "A foundational dialogue on justice, the ideal state, and questioning how we live.",
-        link: "https://t.me/Ebookks_bot"
-      },
-      {
-        title: "Meditations",
-        author: "Marcus Aurelius",
-        category: "Philosophy",
-        summary: "Private reflections on self-control, resilience, and clarity of mind.",
-        link: "https://t.me/Ebookks_bot"
-      },
-      {
-        title: "Atomic Habits",
-        author: "James Clear",
-        category: "Self-Improvement",
-        summary: "Practical systems for building good habits and breaking the ones holding you back.",
-        link: "https://t.me/Ebookks_bot"
-      },
-      {
-        title: "Man's Search for Meaning",
-        author: "Viktor Frankl",
-        category: "Psychology",
-        summary: "Finding purpose and inner strength even in the hardest circumstances.",
-        link: "https://t.me/Ebookks_bot"
-      },
-      {
-        title: "Crime and Punishment",
-        author: "Fyodor Dostoevsky",
-        category: "Classics",
-        summary: "A deep dive into guilt, morality, and the human conscience.",
-        link: "https://t.me/Ebookks_bot"
+        body: "We are surrounded by opinions, clips, and summaries—yet clear thinking is rarer than ever. Slowing down to read one page carefully beats scrolling through a hundred headlines.",
+        author: "Clarified Mind",
+        date: "Dec 2026"
       }
     ];
 
-    const ARTICLES = [
-      {
-        title: "Stop Thinking Like Everyone Else Expects You To",
-        tag: "Mindset",
-        excerpt: "Most people live inside a script they never wrote. Here is how to step back and question it.",
-        link: "https://www.youtube.com/@TheLoudLibrary-n6i"
-      },
-      {
-        title: "Why Reading Alone Isn't Enough",
-        tag: "Community",
-        excerpt: "Books stick when you debate them out loud. That is why we run live voice chat discussions.",
-        link: "https://t.me/readersinteraction"
+    function getArticles() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("cm_articles") || "null");
+        return saved && saved.length ? saved : defaultArticles;
+      } catch {
+        return defaultArticles;
       }
-    ];
-
-    const bookGrid = document.getElementById("bookGrid");
-    BOOKS.forEach(book => {
-      bookGrid.innerHTML += `
-        <div class="card book-card" data-title="${book.title.toLowerCase()}" data-author="${book.author.toLowerCase()}" data-cat="${book.category}">
-          <div>
-            <div class="badge">${book.category}</div>
-            <h3>${book.title}</h3>
-            <div class="author">${book.author}</div>
-            <p>${book.summary}</p>
-          </div>
-          <a class="card-link" href="${book.link}" target="_blank">Get on Telegram →</a>
-        </div>`;
-    });
-
-    const articleGrid = document.getElementById("articleGrid");
-    ARTICLES.forEach(article => {
-      articleGrid.innerHTML += `
-        <div class="card">
-          <div>
-            <div class="badge">${article.tag}</div>
-            <h3>${article.title}</h3>
-            <p>${article.excerpt}</p>
-          </div>
-          <a class="card-link" href="${article.link}" target="_blank">Read / Watch →</a>
-        </div>`;
-    });
-
-    const searchBox = document.getElementById("searchBox");
-    const buttons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".book-card");
-    let activeCat = "All";
-
-    function filterBooks() {
-      const q = searchBox.value.toLowerCase().trim();
-      cards.forEach(card => {
-        const matchText = card.dataset.title.includes(q) || card.dataset.author.includes(q);
-        const matchCat = activeCat === "All" || card.dataset.cat === activeCat;
-        card.style.display = (matchText && matchCat) ? "flex" : "none";
-      });
     }
 
-    searchBox.addEventListener("input", filterBooks);
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        buttons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        filterBooks();
-      });
+    function renderArticles() {
+      const list = document.getElementById("articlesList");
+      const articles = getArticles();
+      list.innerHTML = articles.map(a => `
+        <article class="card">
+          <span class="tag">${escapeHtml(a.category)}</span>
+          <h3>${escapeHtml(a.title)}</h3>
+          <p>${escapeHtml(a.body)}</p>
+          <div class="card-meta">
+            <span>By ${escapeHtml(a.author)}</span>
+            <span>${escapeHtml(a.date)}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    document.getElementById("articleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        window.openAuthModal("login");
+        return;
+      }
+      const title = document.getElementById("artTitle").value.trim();
+      const category = document.getElementById("artCategory").value;
+      const body = document.getElementById("artBody").value.trim();
+      const author = currentUser.displayName || currentUser.email.split("@")[0];
+      const date = new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+
+      const articles = getArticles();
+      articles.unshift({ title, category, body, author, date });
+      localStorage.setItem("cm_articles", JSON.stringify(articles));
+
+      e.target.reset();
+      renderArticles();
+      window.switchTab("articles");
+      showToast("Article published!");
     });
 
-    // Register Service Worker for PWA installation
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js');
-    }
+    renderArticles();
   </script>
 </body>
 </html>
