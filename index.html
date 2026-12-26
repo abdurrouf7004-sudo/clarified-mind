@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clarified Mind — Reading, Articles & Community</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#121210" />
+  <meta name="theme-color" content="#f8f9fc" />
   <style>
     :root {
-      --bg: #121210;
-      --surface: #1b1a17;
-      --surface-2: #24221d;
-      --border: #333029;
-      --text: #f3eee3;
-      --muted: #a69f92;
-      --accent: #c99a4a;
-      --accent-hover: #ddb060;
-      --accent-soft: rgba(201, 154, 74, 0.14);
-      --accent-border: rgba(201, 154, 74, 0.35);
-      --radius: 12px;
+      --bg: #f8f9fc;
+      --surface: #ffffff;
+      --surface-2: #f1f3f8;
+      --border: #e2e6f0;
+      --text: #141413;
+      --muted: #5c606e;
+      --accent: #b8862b;
+      --accent-hover: #9e711f;
+      --accent-soft: #fbf4e4;
+      --accent-text: #8c6316;
+      --accent-border: #ead5a7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --shadow-hover: 0 8px 22px rgba(17, 24, 39, 0.07);
     }
 
     * {
@@ -47,7 +50,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(18, 18, 16, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -69,7 +72,8 @@
       gap: 10px;
       font-weight: 700;
       font-size: 1.15rem;
-      letter-spacing: 0.4px;
+      letter-spacing: -0.2px;
+      color: var(--text);
     }
 
     .brand img {
@@ -99,6 +103,7 @@
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.88rem;
+      font-weight: 500;
     }
 
     .btn {
@@ -106,18 +111,18 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 16px;
-      border-radius: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #121210;
+      color: #ffffff;
     }
 
     .btn-primary:hover {
@@ -125,18 +130,18 @@
     }
 
     .btn-outline {
-      background: transparent;
+      background: var(--surface);
       border-color: var(--border);
       color: var(--text);
     }
 
     .btn-outline:hover {
-      border-color: var(--muted);
+      border-color: #cbd2e1;
       background: var(--surface-2);
     }
 
     .btn-sm {
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 0.82rem;
     }
 
@@ -146,7 +151,7 @@
       margin: 0 auto;
       padding: 0 20px;
       display: flex;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -159,13 +164,13 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      padding: 12px 16px;
+      padding: 12px 15px;
       cursor: pointer;
       border-bottom: 2.5px solid transparent;
       white-space: nowrap;
-      transition: color 0.2s, border-color 0.2s;
+      transition: color 0.18s, border-color 0.18s;
     }
 
     .tab-btn:hover {
@@ -177,18 +182,18 @@
       border-bottom-color: var(--accent);
     }
 
-    /* Main Content */
+    /* Main */
     main {
       flex: 1;
       max-width: 1040px;
       width: 100%;
       margin: 0 auto;
-      padding: 28px 20px 60px;
+      padding: 28px 20px 64px;
     }
 
     .tab-panel {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.2s ease;
     }
 
     .tab-panel.active {
@@ -196,28 +201,31 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Hero */
     .hero {
-      background: linear-gradient(145deg, #1e1b15, #141310);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 34px 28px;
+      padding: 36px 30px;
       margin-bottom: 28px;
+      box-shadow: var(--shadow);
     }
 
     .hero h1 {
-      font-size: 2rem;
-      line-height: 1.25;
+      font-size: 2.05rem;
+      line-height: 1.22;
       margin-bottom: 10px;
+      letter-spacing: -0.4px;
     }
 
     .hero p {
       color: var(--muted);
       max-width: 640px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       font-size: 1rem;
     }
 
@@ -228,11 +236,14 @@
     }
 
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
+      font-weight: 700;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .grid {
@@ -245,34 +256,47 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: border-color 0.2s, transform 0.2s;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
 
     .card:hover {
-      border-color: #4d4638;
+      border-color: #d0d6e4;
+      box-shadow: var(--shadow-hover);
       transform: translateY(-2px);
+    }
+
+    .card-cover {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      border: 1px solid var(--border);
     }
 
     .tag {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: var(--accent);
+      color: var(--accent-text);
       background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 999px;
       width: fit-content;
     }
 
     .card h3 {
       font-size: 1.12rem;
       line-height: 1.35;
+      color: var(--text);
     }
 
     .card p {
@@ -283,7 +307,7 @@
 
     .card-meta {
       font-size: 0.8rem;
-      color: #827c71;
+      color: #6f7485;
       display: flex;
       justify-content: space-between;
       border-top: 1px solid var(--border);
@@ -291,12 +315,247 @@
       margin-top: 4px;
     }
 
-    /* Write Article Form */
-    .editor-box {
+    /* Distraction-Free Article Editor */
+    .editor-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .editor-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .editor-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .editor-canvas {
+      padding: 26px 24px 24px;
+    }
+
+    .editor-title-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    .editor-title-input::placeholder {
+      color: #a0a6b5;
+    }
+
+    .editor-subtitle-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-family: inherit;
+    }
+
+    .editor-subtitle-input::placeholder {
+      color: #a9afbe;
+    }
+
+    .editor-meta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .editor-meta-row select,
+    .editor-meta-row input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .editor-meta-row input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .editor-body {
+      min-height: 260px;
+      outline: none;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      padding: 6px 2px;
+    }
+
+    .editor-body:empty:before {
+      content: attr(data-placeholder);
+      color: #a0a6b5;
+      pointer-events: none;
+    }
+
+    .editor-body h2 {
+      font-size: 1.35rem;
+      margin: 16px 0 8px;
+    }
+
+    .editor-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      color: var(--muted);
+      margin: 12px 0;
+      font-style: italic;
+    }
+
+    .editor-body ul {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    .editor-preview {
+      display: none;
+      padding: 26px 24px;
+    }
+
+    .editor-preview.active {
+      display: block;
+    }
+
+    .editor-preview h1 {
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+    }
+
+    .editor-preview .prev-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .editor-preview .prev-content {
+      font-size: 1rem;
+      line-height: 1.75;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .editor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Sub-tabs inside Authors */
+    .subtabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      gap: 4px;
+    }
+
+    .subtab-btn {
+      background: transparent;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .author-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Forms */
+    .form-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
+      box-shadow: var(--shadow);
+      max-width: 680px;
     }
 
     .form-group {
@@ -315,20 +574,21 @@
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 11px 13px;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-family: inherit;
     }
 
     .form-control:focus {
       outline: none;
       border-color: var(--accent);
+      background: var(--surface);
     }
 
     textarea.form-control {
-      min-height: 200px;
+      min-height: 100px;
       resize: vertical;
     }
 
@@ -338,7 +598,8 @@
       border-radius: 10px;
       padding: 14px 16px;
       margin-bottom: 18px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      color: var(--accent-text);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -357,7 +618,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(17, 24, 39, 0.45);
       backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
@@ -371,12 +632,12 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       width: 100%;
       max-width: 400px;
       padding: 26px 24px;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
     }
 
     .modal-close {
@@ -391,13 +652,9 @@
       line-height: 1;
     }
 
-    .modal-close:hover {
-      color: var(--text);
-    }
-
     .modal h2 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
     }
 
     .modal-sub {
@@ -416,16 +673,16 @@
 
     .auth-msg.error {
       display: block;
-      background: rgba(217, 119, 6, 0.14);
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      color: #fcd34d;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
     }
 
     .auth-msg.success {
       display: block;
-      background: rgba(45, 138, 94, 0.16);
-      border: 1px solid rgba(45, 138, 94, 0.45);
-      color: #86efac;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
     }
 
     .auth-switch {
@@ -438,7 +695,7 @@
     .auth-switch button {
       background: none;
       border: none;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
@@ -451,9 +708,8 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: #24221d;
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: #141413;
+      color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.88rem;
@@ -468,6 +724,7 @@
     }
 
     footer {
+      background: var(--surface);
       border-top: 1px solid var(--border);
       text-align: center;
       padding: 20px;
@@ -478,6 +735,7 @@
     @media (max-width: 600px) {
       .hero h1 { font-size: 1.55rem; }
       .hero { padding: 24px 18px; }
+      .editor-title-input { font-size: 1.4rem; }
     }
   </style>
 </head>
@@ -485,7 +743,7 @@
 
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">
+      <a href="#" class="brand" onclick="switchTab('library'); return false;">
         <img src="logo.png" alt="Clarified Mind" onerror="this.style.display='none'" />
         <div>Clarified <span>Mind</span></div>
       </a>
@@ -506,6 +764,7 @@
       <button class="tab-btn active" data-tab="library">Library</button>
       <button class="tab-btn" data-tab="articles">Articles</button>
       <button class="tab-btn" data-tab="write">Write Article</button>
+      <button class="tab-btn" data-tab="authors">Authors</button>
       <button class="tab-btn" data-tab="community">Community</button>
     </nav>
   </header>
@@ -519,6 +778,7 @@
         <div class="hero-buttons">
           <button class="btn btn-primary" onclick="switchTab('articles')">Explore Articles</button>
           <button class="btn btn-outline" onclick="switchTab('write')">Write an Article</button>
+          <button class="btn btn-outline" onclick="switchTab('authors'); switchAuthorSubtab('apply')">Become an Author</button>
         </div>
       </div>
 
@@ -572,15 +832,21 @@
         <button class="btn btn-primary btn-sm" onclick="openAuthModal('login')">Log in / Sign up</button>
       </div>
 
-      <div class="editor-box">
-        <form id="articleForm">
-          <div class="form-group">
-            <label for="artTitle">Title</label>
-            <input type="text" id="artTitle" class="form-control" placeholder="Give your article a clear, sharp title..." required />
+      <div class="editor-shell">
+        <div class="editor-topbar">
+          <span id="draftStatus" class="editor-status">Draft autosave enabled</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="togglePreviewBtn" onclick="toggleEditorPreview()">Preview</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="saveDraftManual()">Save Draft</button>
           </div>
-          <div class="form-group">
-            <label for="artCategory">Topic</label>
-            <select id="artCategory" class="form-control">
+        </div>
+
+        <div id="editorWriteArea" class="editor-canvas">
+          <input type="text" id="artTitle" class="editor-title-input" placeholder="Article title..." />
+          <input type="text" id="artSubtitle" class="editor-subtitle-input" placeholder="Add a short subtitle..." />
+
+          <div class="editor-meta-row">
+            <select id="artCategory">
               <option value="Philosophy">Philosophy</option>
               <option value="Books">Books & Reading</option>
               <option value="Psychology">Psychology</option>
@@ -588,13 +854,89 @@
               <option value="Science">Science & Ideas</option>
               <option value="Personal">Personal Essay</option>
             </select>
+            <input type="url" id="artCover" placeholder="Optional cover image URL (https://...)" />
           </div>
-          <div class="form-group">
-            <label for="artBody">Article Body</label>
-            <textarea id="artBody" class="form-control" placeholder="Write your thoughts here..." required></textarea>
+
+          <div class="toolbar">
+            <button type="button" class="tool-btn" onclick="formatDoc('formatBlock', 'h2')">H2</button>
+            <button type="button" class="tool-btn" onclick="formatDoc('bold')"><b>B</b></button>
+            <button type="button" class="tool-btn" onclick="formatDoc('italic')"><i>I</i></button>
+            <button type="button" class="tool-btn" onclick="formatDoc('insertUnorderedList')">• List</button>
+            <button type="button" class="tool-btn" onclick="formatDoc('formatBlock', 'blockquote')">“ Quote</button>
+            <button type="button" class="tool-btn" onclick="insertLink()">Link</button>
           </div>
-          <button type="submit" class="btn btn-primary">Publish Article</button>
-        </form>
+
+          <div id="artBodyEditor" class="editor-body" contenteditable="true" data-placeholder="Start writing your article..."></div>
+        </div>
+
+        <div id="editorPreviewArea" class="editor-preview">
+          <span id="prevCategory" class="tag" style="margin-bottom:10px;">Philosophy</span>
+          <h1 id="prevTitle">Untitled Article</h1>
+          <p id="prevSubtitle" class="prev-sub"></p>
+          <img id="prevCoverImg" class="card-cover" style="display:none; height:240px; margin-bottom:16px;" alt="Cover preview" />
+          <div id="prevContent" class="prev-content"></div>
+        </div>
+
+        <div class="editor-footer">
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearDraft()">Clear</button>
+          <button type="button" class="btn btn-primary" onclick="publishArticle()">Publish Article</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHORS TAB -->
+    <section id="tab-authors" class="tab-panel">
+      <div class="section-title">Authors</div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" id="subtab-list" onclick="switchAuthorSubtab('list')">See Authors</button>
+        <button class="subtab-btn" id="subtab-apply" onclick="switchAuthorSubtab('apply')">Become an Author</button>
+      </div>
+
+      <!-- See Authors -->
+      <div id="authors-list-view">
+        <div id="authorsGrid" class="grid"></div>
+      </div>
+
+      <!-- Become an Author -->
+      <div id="authors-apply-view" style="display:none;">
+        <div class="form-box">
+          <h3 style="margin-bottom:6px;">Apply to become an author</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;">
+            Share your perspective with Clarified Mind readers. Applications are reviewed by our team, and you'll receive an update on your Gmail.
+          </p>
+
+          <div id="authorAppMsg" class="auth-msg"></div>
+
+          <form id="authorApplyForm">
+            <div class="form-group">
+              <label for="appName">Full Name</label>
+              <input type="text" id="appName" class="form-control" placeholder="Your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="appEmail">Gmail Address</label>
+              <input type="email" id="appEmail" class="form-control" placeholder="yourname@gmail.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="appProfile">Your Profile / Bio or Social Link</label>
+              <input type="text" id="appProfile" class="form-control" placeholder="Short bio, Telegram handle, or LinkedIn/Instagram link" required />
+            </div>
+
+            <div class="form-group">
+              <label for="appWhy">Why do you want to become an author?</label>
+              <textarea id="appWhy" class="form-control" placeholder="Tell us what motivates you to write..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="appHelp">How will your writing help readers?</label>
+              <textarea id="appHelp" class="form-control" placeholder="What topics or value will readers gain from your articles?" required></textarea>
+            </div>
+
+            <button type="submit" id="appSubmitBtn" class="btn btn-primary" style="width:100%;">Submit Application</button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -698,6 +1040,53 @@
 
     let currentUser = null;
     let currentAuthMode = "login";
+    let isPreviewMode = false;
+
+    // Formspree endpoint connected to clarifiedmind.official@gmail.com
+    const AUTHOR_FORM_ENDPOINT = "https://formspree.io/f/xgayrndd";
+
+    // Approved authors directory (add approved authors here)
+    const approvedAuthors = [
+      {
+        name: "Clarified Mind Editorial",
+        role: "Founder & Editor",
+        bio: "Curating daily reading notes, book discussions, and honest essays from the Reader's interaction community.",
+        link: "mailto:clarifiedmind.official@gmail.com"
+      },
+      {
+        name: "Reader's interaction",
+        role: "Community Collective",
+        bio: "Voice chat recaps, roleplay notes, and insights contributed by active daily readers.",
+        link: "https://t.me/"
+      }
+    ];
+
+    function renderAuthors() {
+      const grid = document.getElementById("authorsGrid");
+      grid.innerHTML = approvedAuthors.map(a => {
+        const initials = a.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        return `
+          <div class="card">
+            <div class="author-header">
+              <div class="avatar">${initials}</div>
+              <div>
+                <h3 style="margin-bottom:2px;">${escapeHtml(a.name)}</h3>
+                <span class="tag">${escapeHtml(a.role)}</span>
+              </div>
+            </div>
+            <p>${escapeHtml(a.bio)}</p>
+            <a href="${escapeHtml(a.link)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="width:fit-content;">View Profile</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.switchAuthorSubtab = function(view) {
+      document.getElementById("subtab-list").classList.toggle("active", view === "list");
+      document.getElementById("subtab-apply").classList.toggle("active", view === "apply");
+      document.getElementById("authors-list-view").style.display = view === "list" ? "block" : "none";
+      document.getElementById("authors-apply-view").style.display = view === "apply" ? "block" : "none";
+    };
 
     window.switchTab = function(tabName) {
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -719,12 +1108,141 @@
       setTimeout(() => toast.classList.remove("show"), 3000);
     }
 
+    // Editor Formatting
+    window.formatDoc = function(cmd, value = null) {
+      document.execCommand(cmd, false, value);
+      document.getElementById("artBodyEditor").focus();
+    };
+
+    window.insertLink = function() {
+      const url = prompt("Enter URL (https://...):");
+      if (url) document.execCommand("createLink", false, url);
+    };
+
+    function getDraftObject() {
+      return {
+        title: document.getElementById("artTitle").value,
+        subtitle: document.getElementById("artSubtitle").value,
+        category: document.getElementById("artCategory").value,
+        cover: document.getElementById("artCover").value,
+        body: document.getElementById("artBodyEditor").innerHTML
+      };
+    }
+
+    window.saveDraftManual = function() {
+      localStorage.setItem("cm_draft", JSON.stringify(getDraftObject()));
+      document.getElementById("draftStatus").textContent = "Saved just now";
+      showToast("Draft saved!");
+    };
+
+    function loadDraft() {
+      try {
+        const d = JSON.parse(localStorage.getItem("cm_draft") || "null");
+        if (!d) return;
+        document.getElementById("artTitle").value = d.title || "";
+        document.getElementById("artSubtitle").value = d.subtitle || "";
+        document.getElementById("artCategory").value = d.category || "Philosophy";
+        document.getElementById("artCover").value = d.cover || "";
+        document.getElementById("artBodyEditor").innerHTML = d.body || "";
+      } catch {}
+    }
+
+    window.clearDraft = function() {
+      if (!confirm("Clear this draft?")) return;
+      document.getElementById("artTitle").value = "";
+      document.getElementById("artSubtitle").value = "";
+      document.getElementById("artCover").value = "";
+      document.getElementById("artBodyEditor").innerHTML = "";
+      localStorage.removeItem("cm_draft");
+      document.getElementById("draftStatus").textContent = "Draft cleared";
+    };
+
+    window.toggleEditorPreview = function() {
+      isPreviewMode = !isPreviewMode;
+      const writeArea = document.getElementById("editorWriteArea");
+      const previewArea = document.getElementById("editorPreviewArea");
+      const btn = document.getElementById("togglePreviewBtn");
+
+      if (isPreviewMode) {
+        document.getElementById("prevTitle").textContent = document.getElementById("artTitle").value || "Untitled Article";
+        document.getElementById("prevSubtitle").textContent = document.getElementById("artSubtitle").value || "";
+        document.getElementById("prevCategory").textContent = document.getElementById("artCategory").value;
+        document.getElementById("prevContent").innerHTML = document.getElementById("artBodyEditor").innerHTML || "<em>Nothing written yet...</em>";
+        const cover = document.getElementById("artCover").value.trim();
+        const img = document.getElementById("prevCoverImg");
+        if (cover) { img.src = cover; img.style.display = "block"; } else { img.style.display = "none"; }
+        writeArea.style.display = "none";
+        previewArea.classList.add("active");
+        btn.textContent = "Back to Edit";
+      } else {
+        writeArea.style.display = "block";
+        previewArea.classList.remove("active");
+        btn.textContent = "Preview";
+      }
+    };
+
+    // Autosave on typing
+    ["artTitle", "artSubtitle", "artCover", "artBodyEditor"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        localStorage.setItem("cm_draft", JSON.stringify(getDraftObject()));
+        document.getElementById("draftStatus").textContent = "Draft saved";
+      });
+    });
+
+    // Author Application Form Submit (Formspree)
+    document.getElementById("authorApplyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("authorAppMsg");
+      const btn = document.getElementById("appSubmitBtn");
+
+      const payload = {
+        name: document.getElementById("appName").value.trim(),
+        email: document.getElementById("appEmail").value.trim(),
+        profile: document.getElementById("appProfile").value.trim(),
+        why: document.getElementById("appWhy").value.trim(),
+        help: document.getElementById("appHelp").value.trim(),
+        _subject: `Author Application: ${document.getElementById("appName").value.trim()}`,
+        submittedAt: new Date().toISOString()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+      msg.className = "auth-msg";
+
+      try {
+        const res = await fetch(AUTHOR_FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("Submission failed");
+        }
+
+        msg.className = "auth-msg success";
+        msg.textContent = "Application submitted! Your application is under review. You'll receive an update on " + payload.email + ".";
+        e.target.reset();
+        showToast("Application submitted!");
+      } catch (err) {
+        msg.className = "auth-msg error";
+        msg.textContent = "Could not submit right now. Please try again or email clarifiedmind.official@gmail.com.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Application";
+      }
+    });
+
+    // Auth Modal
     window.openAuthModal = function(mode = "login") {
       setAuthMode(mode);
       document.getElementById("authModal").classList.add("open");
     };
 
-        window.closeAuthModal = function() {
+    window.closeAuthModal = function() {
       document.getElementById("authModal").classList.remove("open");
       clearAuthMessage();
     };
@@ -766,7 +1284,7 @@
         passwordInput.required = true;
         forgotRow.style.display = "block";
         submitBtn.textContent = "Log in";
-        switchText.innerHTML = 'New here? <button type="button" onclick="setAuthMode(\'signup\')">Create an account</button>';
+        switchText.innerHTML = 'New here? <button type="button" onclick="setAuthMode('signup')">Create an account</button>';
       } else if (mode === "signup") {
         title.textContent = "Create account";
         sub.textContent = "Join Clarified Mind to write and save articles.";
@@ -775,7 +1293,7 @@
         passwordInput.required = true;
         forgotRow.style.display = "none";
         submitBtn.textContent = "Sign up";
-        switchText.innerHTML = 'Already have an account? <button type="button" onclick="setAuthMode(\'login\')">Log in</button>';
+        switchText.innerHTML = 'Already have an account? <button type="button" onclick="setAuthMode('login')">Log in</button>';
       } else if (mode === "reset") {
         title.textContent = "Reset password";
         sub.textContent = "Enter your email and we'll send you a reset link.";
@@ -784,7 +1302,7 @@
         passwordInput.required = false;
         forgotRow.style.display = "none";
         submitBtn.textContent = "Send reset link";
-        switchText.innerHTML = 'Remembered it? <button type="button" onclick="setAuthMode(\'login\')">Back to Log in</button>';
+        switchText.innerHTML = 'Remembered it? <button type="button" onclick="setAuthMode('login')">Back to Log in</button>';
       }
     };
 
@@ -854,11 +1372,14 @@
       }
     });
 
+    // Articles
     const defaultArticles = [
       {
         title: "Why Clarity Matters More Than Information",
+        subtitle: "Slowing down to read one page beats scrolling through a hundred headlines.",
         category: "Philosophy",
-        body: "We are surrounded by opinions, clips, and summaries—yet clear thinking is rarer than ever. Slowing down to read one page carefully beats scrolling through a hundred headlines.",
+        cover: "",
+        body: "We are surrounded by opinions, clips, and summaries—yet clear thinking is rarer than ever. Slowing down to read one page carefully builds sharper clarity than scrolling through a hundred headlines.",
         author: "Clarified Mind",
         date: "Dec 2026"
       }
@@ -878,9 +1399,10 @@
       const articles = getArticles();
       list.innerHTML = articles.map(a => `
         <article class="card">
+          ${a.cover ? `<img src="${escapeHtml(a.cover)}" class="card-cover" alt="${escapeHtml(a.title)}" />` : ""}
           <span class="tag">${escapeHtml(a.category)}</span>
           <h3>${escapeHtml(a.title)}</h3>
-          <p>${escapeHtml(a.body)}</p>
+          <p>${escapeHtml(a.subtitle || a.body.replace(/<[^>]+>/g, "").slice(0, 140))}</p>
           <div class="card-meta">
             <span>By ${escapeHtml(a.author)}</span>
             <span>${escapeHtml(a.date)}</span>
@@ -889,34 +1411,49 @@
       `).join("");
     }
 
+    window.publishArticle = function() {
+      if (!currentUser) {
+        window.openAuthModal("login");
+        return;
+      }
+      const title = document.getElementById("artTitle").value.trim();
+      const subtitle = document.getElementById("artSubtitle").value.trim();
+      const category = document.getElementById("artCategory").value;
+      const cover = document.getElementById("artCover").value.trim();
+      const body = document.getElementById("artBodyEditor").innerHTML.trim();
+
+      if (!title || !body) {
+        showToast("Please add a title and article body.");
+        return;
+      }
+
+      const author = currentUser.displayName || currentUser.email.split("@")[0];
+      const date = new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+
+      const articles = getArticles();
+      articles.unshift({ title, subtitle, category, cover, body, author, date });
+      localStorage.setItem("cm_articles", JSON.stringify(articles));
+
+      localStorage.removeItem("cm_draft");
+      document.getElementById("artTitle").value = "";
+      document.getElementById("artSubtitle").value = "";
+      document.getElementById("artCover").value = "";
+      document.getElementById("artBodyEditor").innerHTML = "";
+      if (isPreviewMode) window.toggleEditorPreview();
+
+      renderArticles();
+      window.switchTab("articles");
+      showToast("Article published!");
+    };
+
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[s]));
     }
 
-    document.getElementById("articleForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!currentUser) {
-        window.openAuthModal("login");
-        return;
-      }
-      const title = document.getElementById("artTitle").value.trim();
-      const category = document.getElementById("artCategory").value;
-      const body = document.getElementById("artBody").value.trim();
-      const author = currentUser.displayName || currentUser.email.split("@")[0];
-      const date = new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" });
-
-      const articles = getArticles();
-      articles.unshift({ title, category, body, author, date });
-      localStorage.setItem("cm_articles", JSON.stringify(articles));
-
-      e.target.reset();
-      renderArticles();
-      window.switchTab("articles");
-      showToast("Article published!");
-    });
-
+    loadDraft();
+    renderAuthors();
     renderArticles();
   </script>
 </body>
