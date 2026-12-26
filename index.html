@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarified Mind — Library, Discussions & Reading Challenges</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <meta name="theme-color" content="#b31919">
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --surface: #151515;
+      --border: #2a2a2a;
+      --cream: #f0e6d2;
+      --muted: #b5aa98;
+      --crimson: #b31919;
+      --crimson-hover: #d12222;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(12, 12, 12, 0.95);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: bold; letter-spacing: 0.5px; }
+    .brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .brand span.red { color: var(--crimson); }
+    .nav-links { display: flex; gap: 18px; font-family: Arial, sans-serif; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--cream); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 72px 0 54px; border-bottom: 1px solid var(--border); }
+    .hero-tag {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      border: 1px solid var(--crimson);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 span { color: var(--crimson); }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; font-family: Arial, sans-serif; font-size: 1rem; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      font-size: 0.92rem;
+      padding: 12px 22px;
+      border-radius: 6px;
+      display: inline-block;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-primary:hover { background: var(--crimson-hover); }
+    .btn-outline { border: 1px solid var(--cream); color: var(--cream); }
+    .btn-outline:hover { background: rgba(240, 230, 210, 0.1); }
+
+    /* Sections */
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .section-title { font-size: 1.8rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-family: Arial, sans-serif; margin-bottom: 24px; font-size: 0.95rem; }
+
+    /* Search & Filters */
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+    }
+    .filter-btn {
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+    }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--crimson); color: var(--cream); }
+
+    /* Grid & Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--crimson);
+      font-weight: bold;
+    }
+    .card h3 { font-size: 1.2rem; margin: 4px 0; }
+    .author { font-family: Arial, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .card p { font-family: Arial, sans-serif; font-size: 0.88rem; color: var(--muted); }
+    .card-link {
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: var(--cream);
+      border-bottom: 1px solid var(--crimson);
+      align-self: flex-start;
+      padding-bottom: 2px;
+    }
+
+    /* Footer */
+    footer { padding: 36px 0; text-align: center; font-family: Arial, sans-serif; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="/logo.png" alt="Clarified Mind Logo" />
+        <span><span class="red">C</span>larified <span class="red">M</span>ind</span>
+      </div>
+      <div class="nav-links">
+        <a href="#library">Library</a>
+        <a href="#articles">Articles</a>
+        <a href="#community">Community</a>
+        <a href="https://www.youtube.com/@TheLoudLibrary-n6i" target="_blank">YouTube</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="hero-tag">Books • Discussions • Clarity</div>
+      <h1>Read Deeply. <span>Think Clearly.</span></h1>
+      <p>
+        Clarified Mind is a home for serious readers, free book resources, late-night voice chat discussions,
+        and reading streaks built through Reader's Interaction.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://t.me/Ebookks_bot" target="_blank">Get Free eBooks (@Ebookks_bot)</a>
+        <a class="btn btn-outline" href="https://t.me/readersinteraction" target="_blank">Join Live Discussions</a>
+      </div>
+    </div>
+
+    <section id="library">
+      <h2 class="section-title">Book Directory</h2>
+      <p class="section-sub">Search or filter below. Every book links straight to our Telegram library bot.</p>
+      <div class="controls">
+        <input id="searchBox" class="search-input" type="text" placeholder="Search by title or author..." />
+        <button class="filter-btn active" data-cat="All">All</button>
+        <button class="filter-btn" data-cat="Philosophy">Philosophy</button>
+        <button class="filter-btn" data-cat="Psychology">Psychology</button>
+        <button class="filter-btn" data-cat="Self-Improvement">Self-Improvement</button>
+        <button class="filter-btn" data-cat="Classics">Classics</button>
+      </div>
+      <div class="grid" id="bookGrid"></div>
+    </section>
+
+    <section id="articles">
+      <h2 class="section-title">Notes & Featured Ideas</h2>
+      <p class="section-sub">Sharp takes from our readings, essays, and The Loud Library.</p>
+      <div class="grid" id="articleGrid"></div>
+    </section>
+
+    <section id="community">
+      <h2 class="section-title">Join the Ecosystem</h2>
+      <p class="section-sub">Everything connects across Telegram and YouTube.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="badge">YouTube</div>
+            <h3>The Loud Library</h3>
+            <p>Reading recordings, book discussions, roleplays, and late-night thoughts.</p>
+          </div>
+          <a class="card-link" href="https://www.youtube.com/@TheLoudLibrary-n6i" target="_blank">Visit Channel →</a>
+        </div>
+        <div class="card">
+          <div>
+            <div class="badge">Telegram Group</div>
+            <h3>Reader's Interaction</h3>
+            <p>Daily reading check-ins, streaks, milestones, and live voice chat debates.</p>
+          </div>
+          <a class="card-link" href="https://t.me/readersinteraction" target="_blank">Join Group →</a>
+        </div>
+        <div class="card">
+          <div>
+            <div class="badge">Telegram Channel</div>
+            <h3>Deep Primate</h3>
+            <p>Curated ideas, essays, and library drops.</p>
+          </div>
+          <a class="card-link" href="https://t.me/deepprimate_library" target="_blank">Open Channel →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Clarified Mind. Built for curious readers.
+    </div>
+  </footer>
+
+  <script>
+    const BOOKS = [
+      {
+        title: "The Republic",
+        author: "Plato",
+        category: "Philosophy",
+        summary: "A foundational dialogue on justice, the ideal state, and questioning how we live.",
+        link: "https://t.me/Ebookks_bot"
+      },
+      {
+        title: "Meditations",
+        author: "Marcus Aurelius",
+        category: "Philosophy",
+        summary: "Private reflections on self-control, resilience, and clarity of mind.",
+        link: "https://t.me/Ebookks_bot"
+      },
+      {
+        title: "Atomic Habits",
+        author: "James Clear",
+        category: "Self-Improvement",
+        summary: "Practical systems for building good habits and breaking the ones holding you back.",
+        link: "https://t.me/Ebookks_bot"
+      },
+      {
+        title: "Man's Search for Meaning",
+        author: "Viktor Frankl",
+        category: "Psychology",
+        summary: "Finding purpose and inner strength even in the hardest circumstances.",
+        link: "https://t.me/Ebookks_bot"
+      },
+      {
+        title: "Crime and Punishment",
+        author: "Fyodor Dostoevsky",
+        category: "Classics",
+        summary: "A deep dive into guilt, morality, and the human conscience.",
+        link: "https://t.me/Ebookks_bot"
+      }
+    ];
+
+    const ARTICLES = [
+      {
+        title: "Stop Thinking Like Everyone Else Expects You To",
+        tag: "Mindset",
+        excerpt: "Most people live inside a script they never wrote. Here is how to step back and question it.",
+        link: "https://www.youtube.com/@TheLoudLibrary-n6i"
+      },
+      {
+        title: "Why Reading Alone Isn't Enough",
+        tag: "Community",
+        excerpt: "Books stick when you debate them out loud. That is why we run live voice chat discussions.",
+        link: "https://t.me/readersinteraction"
+      }
+    ];
+
+    const bookGrid = document.getElementById("bookGrid");
+    BOOKS.forEach(book => {
+      bookGrid.innerHTML += `
+        <div class="card book-card" data-title="${book.title.toLowerCase()}" data-author="${book.author.toLowerCase()}" data-cat="${book.category}">
+          <div>
+            <div class="badge">${book.category}</div>
+            <h3>${book.title}</h3>
+            <div class="author">${book.author}</div>
+            <p>${book.summary}</p>
+          </div>
+          <a class="card-link" href="${book.link}" target="_blank">Get on Telegram →</a>
+        </div>`;
+    });
+
+    const articleGrid = document.getElementById("articleGrid");
+    ARTICLES.forEach(article => {
+      articleGrid.innerHTML += `
+        <div class="card">
+          <div>
+            <div class="badge">${article.tag}</div>
+            <h3>${article.title}</h3>
+            <p>${article.excerpt}</p>
+          </div>
+          <a class="card-link" href="${article.link}" target="_blank">Read / Watch →</a>
+        </div>`;
+    });
+
+    const searchBox = document.getElementById("searchBox");
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".book-card");
+    let activeCat = "All";
+
+    function filterBooks() {
+      const q = searchBox.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const matchText = card.dataset.title.includes(q) || card.dataset.author.includes(q);
+        const matchCat = activeCat === "All" || card.dataset.cat === activeCat;
+        card.style.display = (matchText && matchCat) ? "flex" : "none";
+      });
+    }
+
+    searchBox.addEventListener("input", filterBooks);
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        filterBooks();
+      });
+    });
+
+    // Register Service Worker for PWA installation
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>
