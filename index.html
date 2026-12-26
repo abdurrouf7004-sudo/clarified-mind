@@ -1003,7 +1003,7 @@
       </form>
 
       <div class="auth-switch" id="authSwitchText">
-        New here? <button type="button" onclick="setAuthMode('signup')">Create an account</button>
+        New here? <button type="button" onclick="setAuthMode(\'signup\')">Create an account</button>
       </div>
     </div>
   </div>
@@ -1284,7 +1284,7 @@
         passwordInput.required = true;
         forgotRow.style.display = "block";
         submitBtn.textContent = "Log in";
-        switchText.innerHTML = 'New here? <button type="button" onclick="setAuthMode('signup')">Create an account</button>';
+        switchText.innerHTML = 'New here? <button type="button" onclick="setAuthMode(\'signup\')">Create an account</button>';
       } else if (mode === "signup") {
         title.textContent = "Create account";
         sub.textContent = "Join Clarified Mind to write and save articles.";
@@ -1293,7 +1293,7 @@
         passwordInput.required = true;
         forgotRow.style.display = "none";
         submitBtn.textContent = "Sign up";
-        switchText.innerHTML = 'Already have an account? <button type="button" onclick="setAuthMode('login')">Log in</button>';
+        switchText.innerHTML = 'Already have an account? <button type="button" onclick="setAuthMode(\'login\')">Log in</button>';
       } else if (mode === "reset") {
         title.textContent = "Reset password";
         sub.textContent = "Enter your email and we'll send you a reset link.";
@@ -1302,7 +1302,7 @@
         passwordInput.required = false;
         forgotRow.style.display = "none";
         submitBtn.textContent = "Send reset link";
-        switchText.innerHTML = 'Remembered it? <button type="button" onclick="setAuthMode('login')">Back to Log in</button>';
+        switchText.innerHTML = 'Remembered it? <button type="button" onclick="setAuthMode(\'login\')">Back to Log in</button>';
       }
     };
 
