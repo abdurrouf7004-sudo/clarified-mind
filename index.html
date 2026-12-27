@@ -1,27 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clarified Mind — Reading, Articles & Community</title>
+  <title>Clarified Mind — Read Deeper. Think Clearer.</title>
+  <meta name="description" content="Explore free ebooks by genre, read sharp essays, publish your own writing, and join daily reading check-ins with Reader's Interaction & The Loud Library." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#f8f9fc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #f8f9fc;
-      --surface: #ffffff;
-      --surface-2: #f1f3f8;
-      --border: #e2e6f0;
-      --text: #141413;
-      --muted: #5c606e;
-      --accent: #b8862b;
-      --accent-hover: #9e711f;
-      --accent-soft: #fbf4e4;
-      --accent-text: #8c6316;
-      --accent-border: #ead5a7;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
-      --shadow-hover: 0 8px 22px rgba(17, 24, 39, 0.07);
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f5;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --text-muted: #5c5c63;
+      --border: #e6e4de;
+      --accent: #b8860b;       /* Warm Gold */
+      --accent-soft: #fdf6e3;
+      --crimson: #a61c1c;      /* Deep Red */
+      --crimson-soft: #fbecec;
+      --footer-bg: #161822;
+      --footer-text: #d8dae5;
+      --footer-muted: #9297ab;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111217;
+      --bg-subtle: #181a22;
+      --card: #1c1f29;
+      --text: #f2f2f5;
+      --text-muted: #a4a8b8;
+      --border: #2a2d3a;
+      --accent: #e0b243;
+      --accent-soft: #2a2414;
+      --crimson: #e05252;
+      --crimson-soft: #2b1818;
+      --footer-bg: #0b0c10;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -30,14 +51,16 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a {
@@ -45,25 +68,32 @@
       text-decoration: none;
     }
 
-    /* Header */
-    header {
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── Header ── */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
     }
 
-    .nav-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 12px 20px;
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      height: 64px;
     }
 
     .brand {
@@ -72,1389 +102,1154 @@
       gap: 10px;
       font-weight: 700;
       font-size: 1.15rem;
-      letter-spacing: -0.2px;
-      color: var(--text);
     }
 
-    .brand img {
-      width: 38px;
-      height: 38px;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--border);
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .auth-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .user-pill {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color: #cbd2e1;
-      background: var(--surface-2);
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.82rem;
-    }
-
-    /* Tabs */
-    .tabs-bar {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .tabs-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 600;
-      padding: 12px 15px;
-      cursor: pointer;
-      border-bottom: 2.5px solid transparent;
-      white-space: nowrap;
-      transition: color 0.18s, border-color 0.18s;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-    }
-
-    .tab-btn.active {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Main */
-    main {
-      flex: 1;
-      max-width: 1040px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 30px;
-      margin-bottom: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero h1 {
-      font-size: 2.05rem;
-      line-height: 1.22;
-      margin-bottom: 10px;
-      letter-spacing: -0.4px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 640px;
-      margin-bottom: 22px;
-      font-size: 1rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .grid {
+      background: #1c1c1e;
+      color: #f5e6c4;
+      border: 2px solid var(--crimson);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    }
-
-    .card:hover {
-      border-color: #d0d6e4;
-      box-shadow: var(--shadow-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-cover {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 4px;
-      border: 1px solid var(--border);
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--accent-text);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 3px 9px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    .card h3 {
-      font-size: 1.12rem;
-      line-height: 1.35;
-      color: var(--text);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      flex: 1;
-    }
-
-    .card-meta {
-      font-size: 0.8rem;
-      color: #6f7485;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 4px;
-    }
-
-    /* Distraction-Free Article Editor */
-    .editor-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .editor-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .editor-status {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .editor-canvas {
-      padding: 26px 24px 24px;
-    }
-
-    .editor-title-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.3px;
-      margin-bottom: 8px;
-      font-family: inherit;
-    }
-
-    .editor-title-input::placeholder {
-      color: #a0a6b5;
-    }
-
-    .editor-subtitle-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-      font-family: inherit;
-    }
-
-    .editor-subtitle-input::placeholder {
-      color: #a9afbe;
-    }
-
-    .editor-meta-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .editor-meta-row select,
-    .editor-meta-row input {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.86rem;
-      color: var(--text);
-      font-family: inherit;
-    }
-
-    .editor-meta-row input {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 8px 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-
-    .tool-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .tool-btn:hover {
-      background: var(--surface);
-      border-color: var(--border);
-    }
-
-    .editor-body {
-      min-height: 260px;
-      outline: none;
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--text);
-      padding: 6px 2px;
-    }
-
-    .editor-body:empty:before {
-      content: attr(data-placeholder);
-      color: #a0a6b5;
-      pointer-events: none;
-    }
-
-    .editor-body h2 {
-      font-size: 1.35rem;
-      margin: 16px 0 8px;
-    }
-
-    .editor-body blockquote {
-      border-left: 3px solid var(--accent);
-      padding-left: 14px;
-      color: var(--muted);
-      margin: 12px 0;
-      font-style: italic;
-    }
-
-    .editor-body ul {
-      padding-left: 22px;
-      margin: 10px 0;
-    }
-
-    .editor-preview {
-      display: none;
-      padding: 26px 24px;
-    }
-
-    .editor-preview.active {
-      display: block;
-    }
-
-    .editor-preview h1 {
-      font-size: 1.85rem;
-      margin-bottom: 6px;
-    }
-
-    .editor-preview .prev-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .editor-preview .prev-content {
-      font-size: 1rem;
-      line-height: 1.75;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .editor-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      background: var(--surface-2);
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    /* Sub-tabs inside Authors */
-    .subtabs {
-      display: inline-flex;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      gap: 4px;
-    }
-
-    .subtab-btn {
-      background: transparent;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .subtab-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-    }
-
-    .author-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border: 1px solid var(--accent-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    /* Forms */
-    .form-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      max-width: 680px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .form-control {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 13px;
-      color: var(--text);
-      font-size: 0.94rem;
-      font-family: inherit;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-
-    textarea.form-control {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .notice-banner {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
       font-size: 0.9rem;
-      color: var(--accent-text);
-      display: flex;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .menu-btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
     }
 
-    .social-link-btn {
-      margin-top: 8px;
-      width: 100%;
+    .menu-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    /* Modal */
-    .modal-backdrop {
-      display: none;
+    /* ── Slide-Out Drawer (Variable Tribe style) ── */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
+      background: rgba(0, 0, 0, 0.45);
       z-index: 200;
-      background: rgba(17, 24, 39, 0.45);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 400px;
-      padding: 26px 24px;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .modal h2 {
-      font-size: 1.35rem;
-      margin-bottom: 4px;
-    }
-
-    .modal-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 18px;
-    }
-
-    .auth-msg {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-
-    .auth-msg.error {
-      display: block;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #b91c1c;
-    }
-
-    .auth-msg.success {
-      display: block;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #15803d;
-    }
-
-    .auth-switch {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .auth-switch button {
-      background: none;
-      border: none;
-      color: var(--accent-text);
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-      font-size: 0.86rem;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #141413;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      z-index: 300;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
 
-    .toast.show {
+    .drawer-backdrop.open {
       opacity: 1;
+      pointer-events: auto;
     }
 
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(360px, 90vw);
+      height: 100vh;
+      background: var(--bg);
+      z-index: 210;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
       padding: 20px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      overflow-y: auto;
+      border-left: 1px solid var(--border);
     }
 
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 1.55rem; }
-      .hero { padding: 24px 18px; }
-      .editor-title-input { font-size: 1.4rem; }
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .drawer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .drawer-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 14px 0 10px;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .drawer-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .drawer-tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .tile-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .ic-gold { background: #a87b12; }
+    .ic-red { background: #9e2222; }
+    .ic-charcoal { background: #2c2f3b; }
+    .ic-teal { background: #1d5c5c; }
+    .ic-navy { background: #1e3a5f; }
+    .ic-plum { background: #5a2a4d; }
+
+    .drawer-highlight {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(184, 134, 11, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── Featured Carousel ── */
+    .carousel-section {
+      padding: 16px 0 36px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .feature-card {
+      flex: 0 0 210px;
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    .feature-cover {
+      height: 220px;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .cover-1 { background: linear-gradient(155deg, #2b2d38, #111217); }
+    .cover-2 { background: linear-gradient(155deg, #7c1f1f, #3a0f0f); }
+    .cover-3 { background: linear-gradient(155deg, #8c6a16, #3d2c05); }
+    .cover-4 { background: linear-gradient(155deg, #1d4d4d, #0d2626); }
+
+    .cover-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .feature-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .feature-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-bg {
+      height: 4px;
+      width: 100%;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 42%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* ── Stat Cards ("Start reading, free") ── */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .stat-link {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--crimson);
+      border-bottom: 1.5px solid var(--crimson);
+      padding-bottom: 2px;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    /* ── Interactive Books / Genre Explorer ── */
+    .books-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .books-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .back-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .back-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .genre-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .genre-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .genre-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .genre-emoji {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .genre-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .genre-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .book-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .book-meta h4 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .book-author {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .book-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .bot-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .bot-btn:hover {
+      opacity: 0.9;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 280px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    /* ── Articles Preview ── */
+    .article-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .article-card small {
+      color: var(--crimson);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .article-card h3 {
+      font-size: 1.2rem;
+      margin: 8px 0 6px;
+    }
+
+    .article-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Dark Footer (Variable Tribe style) ── */
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 44px 0 32px;
+      margin-top: 48px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .footer-desc {
+      color: var(--footer-muted);
+      font-size: 0.9rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .footer-col h5 {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--footer-muted);
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--footer-text);
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+
+    .footer-col a:hover {
+      opacity: 1;
+      color: #f5d27a;
+    }
+
+    .social-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .social-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .footer-copy {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--footer-muted);
+    }
+
+    /* ── Scroll-to-Top Floating Button ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      display: none;
+      place-items: center;
+      z-index: 90;
+    }
+
+    .scroll-top.show {
+      display: grid;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand" onclick="switchTab('library'); return false;">
-        <img src="logo.png" alt="Clarified Mind" onerror="this.style.display='none'" />
-        <div>Clarified <span>Mind</span></div>
+  <!-- ── Sticky Topbar ── -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">CM</div>
+        <span class="serif">Clarified Mind</span>
       </a>
+      <button class="menu-btn" id="openDrawer" aria-label="Open menu">
+        <span>☰</span> Menu
+      </button>
+    </div>
+  </header>
 
-      <div class="auth-actions">
-        <div id="authButtons">
-          <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Log in</button>
-          <button class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">Sign up</button>
-        </div>
-        <div id="userPill" class="user-pill">
-          <span id="userDisplayName">Reader</span>
-          <button class="btn btn-outline btn-sm" onclick="logoutUser()">Log out</button>
-        </div>
+  <!-- ── Slide-Out Drawer ── -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Site navigation">
+    <div class="drawer-head">
+      <div class="brand">
+        <div class="brand-badge">CM</div>
+        <span class="serif">Clarified Mind</span>
+      </div>
+      <div class="drawer-actions">
+        <button class="icon-circle" id="themeToggle" title="Toggle dark/light mode">🌙</button>
+        <button class="icon-circle" id="closeDrawer" title="Close menu">✕</button>
       </div>
     </div>
 
-    <nav class="tabs-bar" aria-label="Primary">
-      <button class="tab-btn active" data-tab="library">Library</button>
-      <button class="tab-btn" data-tab="articles">Articles</button>
-      <button class="tab-btn" data-tab="write">Write Article</button>
-      <button class="tab-btn" data-tab="authors">Authors</button>
-      <button class="tab-btn" data-tab="community">Community</button>
-    </nav>
-  </header>
+    <div class="drawer-group-title">Library &amp; Resources</div>
+    <div class="drawer-grid">
+      <a href="#books" class="drawer-tile" data-close>
+        <span class="tile-icon ic-gold">📚</span> Books
+      </a>
+      <a href="#articles" class="drawer-tile" data-close>
+        <span class="tile-icon ic-charcoal">📝</span> Articles
+      </a>
+      <a href="#community" class="drawer-tile" data-close>
+        <span class="tile-icon ic-red">🎙️</span> Loud Library
+      </a>
+      <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="drawer-tile" data-close>
+        <span class="tile-icon ic-teal">🤖</span> Ebook Bot
+      </a>
+    </div>
 
-  <main>
-    <!-- LIBRARY TAB -->
-    <section id="tab-library" class="tab-panel active">
-      <div class="hero">
-        <h1>Read deeply. Think clearly.</h1>
-        <p>Welcome to Clarified Mind — a calm, focused space for books, read-aloud discussions, honest essays, and thinkers from the Reader's interaction community.</p>
-        <div class="hero-buttons">
-          <button class="btn btn-primary" onclick="switchTab('articles')">Explore Articles</button>
-          <button class="btn btn-outline" onclick="switchTab('write')">Write an Article</button>
-          <button class="btn btn-outline" onclick="switchTab('authors'); switchAuthorSubtab('apply')">Become an Author</button>
-        </div>
-      </div>
+    <div class="drawer-group-title">Community</div>
+    <div class="drawer-grid">
+      <a href="#community" class="drawer-tile" data-close>
+        <span class="tile-icon ic-navy">💬</span> Telegram Group
+      </a>
+      <a href="#community" class="drawer-tile" data-close>
+        <span class="tile-icon ic-gold">🔥</span> Daily /rnr
+      </a>
+      <a href="#community" class="drawer-tile" data-close>
+        <span class="tile-icon ic-plum">✍️</span> Authors
+      </a>
+      <a href="#books" class="drawer-tile" data-close>
+        <span class="tile-icon ic-red">🎧</span> Voice Chats
+      </a>
+    </div>
 
-      <div class="section-title">Featured Readings</div>
-      <div class="grid">
-        <article class="card">
-          <span class="tag">Philosophy</span>
-          <h3>The Republic — Book I Discussion Notes</h3>
-          <p>Key arguments on justice, power, and why Socrates questions every easy definition before accepting it.</p>
-          <div class="card-meta">
-            <span>Reader's interaction</span>
-            <span>Roleplay Series</span>
-          </div>
-        </article>
-        <article class="card">
-          <span class="tag">Habit</span>
-          <h3>Why One Page a Day Outperforms Binge Reading</h3>
-          <p>How daily read-and-record check-ins build sharper clarity, vocal confidence, and consistency over time.</p>
-          <div class="card-meta">
-            <span>Clarified Mind</span>
-            <span>Reading Craft</span>
-          </div>
-        </article>
-        <article class="card">
-          <span class="tag">Society</span>
-          <h3>Modern Education vs. Actual Thinking</h3>
-          <p>Notes from our voice chat discussion on memorization, curiosity, and learning outside textbooks.</p>
-          <div class="card-meta">
-            <span>The Loud Library</span>
-            <span>VC Recap</span>
-          </div>
-        </article>
-      </div>
-    </section>
+    <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="drawer-highlight">
+      <span>⚡ Open Ebook Download Bot</span>
+      <span>→</span>
+    </a>
+  </aside>
 
-    <!-- ARTICLES TAB -->
-    <section id="tab-articles" class="tab-panel">
-      <div class="section-title">
-        <span>Community Articles</span>
-        <button class="btn btn-primary btn-sm" onclick="switchTab('write')">+ New Article</button>
-      </div>
-      <div id="articlesList" class="grid"></div>
-    </section>
-
-    <!-- WRITE ARTICLE TAB -->
-    <section id="tab-write" class="tab-panel">
-      <div class="section-title">Write an Article</div>
-
-      <div id="writeAuthBanner" class="notice-banner">
-        <span>Sign in to publish articles under your name on Clarified Mind.</span>
-        <button class="btn btn-primary btn-sm" onclick="openAuthModal('login')">Log in / Sign up</button>
-      </div>
-
-      <div class="editor-shell">
-        <div class="editor-topbar">
-          <span id="draftStatus" class="editor-status">Draft autosave enabled</span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-outline btn-sm" id="togglePreviewBtn" onclick="toggleEditorPreview()">Preview</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="saveDraftManual()">Save Draft</button>
-          </div>
-        </div>
-
-        <div id="editorWriteArea" class="editor-canvas">
-          <input type="text" id="artTitle" class="editor-title-input" placeholder="Article title..." />
-          <input type="text" id="artSubtitle" class="editor-subtitle-input" placeholder="Add a short subtitle..." />
-
-          <div class="editor-meta-row">
-            <select id="artCategory">
-              <option value="Philosophy">Philosophy</option>
-              <option value="Books">Books & Reading</option>
-              <option value="Psychology">Psychology</option>
-              <option value="Society">Society & Culture</option>
-              <option value="Science">Science & Ideas</option>
-              <option value="Personal">Personal Essay</option>
-            </select>
-            <input type="url" id="artCover" placeholder="Optional cover image URL (https://...)" />
-          </div>
-
-          <div class="toolbar">
-            <button type="button" class="tool-btn" onclick="formatDoc('formatBlock', 'h2')">H2</button>
-            <button type="button" class="tool-btn" onclick="formatDoc('bold')"><b>B</b></button>
-            <button type="button" class="tool-btn" onclick="formatDoc('italic')"><i>I</i></button>
-            <button type="button" class="tool-btn" onclick="formatDoc('insertUnorderedList')">• List</button>
-            <button type="button" class="tool-btn" onclick="formatDoc('formatBlock', 'blockquote')">“ Quote</button>
-            <button type="button" class="tool-btn" onclick="insertLink()">Link</button>
-          </div>
-
-          <div id="artBodyEditor" class="editor-body" contenteditable="true" data-placeholder="Start writing your article..."></div>
-        </div>
-
-        <div id="editorPreviewArea" class="editor-preview">
-          <span id="prevCategory" class="tag" style="margin-bottom:10px;">Philosophy</span>
-          <h1 id="prevTitle">Untitled Article</h1>
-          <p id="prevSubtitle" class="prev-sub"></p>
-          <img id="prevCoverImg" class="card-cover" style="display:none; height:240px; margin-bottom:16px;" alt="Cover preview" />
-          <div id="prevContent" class="prev-content"></div>
-        </div>
-
-        <div class="editor-footer">
-          <button type="button" class="btn btn-outline btn-sm" onclick="clearDraft()">Clear</button>
-          <button type="button" class="btn btn-primary" onclick="publishArticle()">Publish Article</button>
+  <!-- ── Hero ── -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Reader's Interaction · The Loud Library</span>
+        <h1>Read deeper. Think clearer.</h1>
+        <p>A clean, zero-distraction space to discover free ebooks by genre, read sharp essays, and join daily one-page reading check-ins on Telegram.</p>
+        <div class="hero-btns">
+          <a href="#books" class="btn-primary">Browse Books by Genre →</a>
+          <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="btn-outline">Open Ebook Bot</a>
         </div>
       </div>
     </section>
 
-    <!-- AUTHORS TAB -->
-    <section id="tab-authors" class="tab-panel">
-      <div class="section-title">Authors</div>
-
-      <div class="subtabs">
-        <button class="subtab-btn active" id="subtab-list" onclick="switchAuthorSubtab('list')">See Authors</button>
-        <button class="subtab-btn" id="subtab-apply" onclick="switchAuthorSubtab('apply')">Become an Author</button>
-      </div>
-
-      <!-- See Authors -->
-      <div id="authors-list-view">
-        <div id="authorsGrid" class="grid"></div>
-      </div>
-
-      <!-- Become an Author -->
-      <div id="authors-apply-view" style="display:none;">
-        <div class="form-box">
-          <h3 style="margin-bottom:6px;">Apply to become an author</h3>
-          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;">
-            Share your perspective with Clarified Mind readers. Applications are reviewed by our team, and you'll receive an update on your Gmail.
-          </p>
-
-          <div id="authorAppMsg" class="auth-msg"></div>
-
-          <form id="authorApplyForm">
-            <div class="form-group">
-              <label for="appName">Full Name</label>
-              <input type="text" id="appName" class="form-control" placeholder="Your full name" required />
+    <!-- ── Featured Horizontal Carousel ── -->
+    <section class="carousel-section">
+      <div class="container">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="feature-card" onclick="openGenre('philosophy')">
+            <div class="feature-cover cover-1">
+              <div class="cover-tag">Featured Shelf</div>
+              <div class="cover-title">Philosophy &amp; Clear Thinking</div>
             </div>
-
-            <div class="form-group">
-              <label for="appEmail">Gmail Address</label>
-              <input type="email" id="appEmail" class="form-control" placeholder="yourname@gmail.com" required />
+            <h4>Meditations &amp; Mindset</h4>
+            <p>Stoicism, clarity &amp; depth</p>
+          </div>
+          <div class="feature-card" onclick="openGenre('classics')">
+            <div class="feature-cover cover-2">
+              <div class="cover-tag">Timeless Reads</div>
+              <div class="cover-title">World Classics</div>
             </div>
-
-            <div class="form-group">
-              <label for="appProfile">Your Profile / Bio or Social Link</label>
-              <input type="text" id="appProfile" class="form-control" placeholder="Short bio, Telegram handle, or LinkedIn/Instagram link" required />
+            <h4>Jane Austen to Dostoevsky</h4>
+            <p>Essential literature</p>
+          </div>
+          <div class="feature-card" onclick="openGenre('science')">
+            <div class="feature-cover cover-3">
+              <div class="cover-tag">Deep Dives</div>
+              <div class="cover-title">Science &amp; Cosmos</div>
             </div>
-
-            <div class="form-group">
-              <label for="appWhy">Why do you want to become an author?</label>
-              <textarea id="appWhy" class="form-control" placeholder="Tell us what motivates you to write..." required></textarea>
+            <h4>Black Holes &amp; Physics</h4>
+            <p>Curiosity-driven non-fiction</p>
+          </div>
+          <div class="feature-card" onclick="openGenre('selfhelp')">
+            <div class="feature-cover cover-4">
+              <div class="cover-tag">Daily Habits</div>
+              <div class="cover-title">Focus &amp; Craft</div>
             </div>
-
-            <div class="form-group">
-              <label for="appHelp">How will your writing help readers?</label>
-              <textarea id="appHelp" class="form-control" placeholder="What topics or value will readers gain from your articles?" required></textarea>
-            </div>
-
-            <button type="submit" id="appSubmitBtn" class="btn btn-primary" style="width:100%;">Submit Application</button>
-          </form>
+            <h4>Build Real Consistency</h4>
+            <p>Practical life &amp; work</p>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="carouselProgress"></div>
         </div>
       </div>
     </section>
 
-    <!-- COMMUNITY TAB -->
-    <section id="tab-community" class="tab-panel">
-      <div class="section-title">Connect & Join the Conversation</div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">YouTube</span>
-          <h3>The Loud Library</h3>
-          <p>Watch and listen to group discussions, daily reading recordings, roleplay sessions, and book breakdowns.</p>
-          <a href="https://www.youtube.com/results?search_query=The+Loud+Library" target="_blank" rel="noopener" class="btn btn-primary social-link-btn">Visit YouTube Channel</a>
+    <!-- ── Stat Cards ("Start reading, free") ── -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Start reading, free</h2>
+        <p class="section-sub">Curated ebooks, community articles, and live discussions you can join today.</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Book Genres</div>
+            <div class="stat-desc">Pick a genre, choose a book, and download straight via our Telegram bot.</div>
+            <a href="#books" class="stat-link">Browse the library</a>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24+</div>
+            <div class="stat-label">Articles &amp; Essays</div>
+            <div class="stat-desc">Sharp, distraction-free writing that reshapes how you think.</div>
+            <a href="#articles" class="stat-link">Read articles</a>
+          </div>
+          <div class="stat-card" id="community">
+            <div class="stat-number">Daily</div>
+            <div class="stat-label">Reader's Interaction</div>
+            <div class="stat-desc">One-page /rnr voice check-ins and live group sessions on Telegram.</div>
+            <a href="https://t.me/YOUR_GROUP_USERNAME" target="_blank" class="stat-link">Join community</a>
+          </div>
         </div>
-        <div class="card">
-          <span class="tag">Telegram</span>
-          <h3>Reader's interaction</h3>
-          <p>Join our daily one-page read-and-record challenge, streaks, pronunciation feedback, and live voice chats.</p>
-          <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn-outline social-link-btn">Open Telegram</a>
+      </div>
+    </section>
+
+    <!-- ── Interactive Books Section (Genre → Book → Telegram Ebook Bot) ── -->
+    <section class="section" id="books">
+      <div class="container">
+        <h2 class="section-title">Books Library</h2>
+        <p class="section-sub">Choose a genre below, pick your book, and it will open directly in our Telegram ebook download bot.</p>
+
+        <div class="books-panel">
+          <div class="books-toolbar">
+            <div class="breadcrumb">
+              <button class="back-btn" id="backToGenres">← All Genres</button>
+              <span id="booksBreadcrumb">Select a genre</span>
+            </div>
+            <input type="text" class="search-box" id="bookSearch" placeholder="Search books or genres..." />
+          </div>
+
+          <!-- Dynamic Grid populated by JS -->
+          <div id="booksView"></div>
         </div>
-        <div class="card">
-          <span class="tag">Email</span>
-          <h3>Contact Clarified Mind</h3>
-          <p>Have a question, book suggestion, or feedback? Reach us directly at our official email address.</p>
-          <a href="mailto:clarifiedmind.official@gmail.com" class="btn btn-outline social-link-btn">clarifiedmind.official@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- ── Articles Preview ── -->
+    <section class="section" id="articles">
+      <div class="container">
+        <h2 class="section-title">Featured Articles</h2>
+        <p class="section-sub">Short reads from Clarified Mind &amp; community contributors.</p>
+
+        <div class="article-list">
+          <article class="article-card">
+            <small>Mindset</small>
+            <h3>Why Reading One Page a Day Beats Binge Reading</h3>
+            <p>Small daily streaks compound into genuine clarity without burning you out.</p>
+          </article>
+          <article class="article-card">
+            <small>Culture</small>
+            <h3>Escaping Endless Scrolling</h3>
+            <p>How replacing 15 minutes of short feeds with focused reading resets attention.</p>
+          </article>
+          <article class="article-card">
+            <small>Community</small>
+            <h3>Inside The Loud Library</h3>
+            <p>Why speaking what you read out loud makes ideas stick far longer.</p>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ── Dark Footer ── -->
   <footer>
-    &copy; 2026 Clarified Mind &middot; Powered by curiosity &amp; daily reading.
-  </footer>
+    <div class="container">
+      <div class="footer-brand">
+        <div class="brand-badge">CM</div>
+        <span class="serif">Clarified Mind</span>
+      </div>
+      <p class="footer-desc">
+        A minimalist reading community built around free ebooks, sharp essays, daily one-page read-and-record check-ins, and honest discussions on The Loud Library.
+      </p>
 
-  <!-- AUTH MODAL -->
-  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">&times;</button>
-      <h2 id="authTitle">Welcome back</h2>
-      <p id="authSubtitle" class="modal-sub">Log in to your Clarified Mind account.</p>
-
-      <div id="authMessage" class="auth-msg"></div>
-
-      <form id="authForm">
-        <div class="form-group" id="nameGroup" style="display:none;">
-          <label for="authName">Full Name</label>
-          <input type="text" id="authName" class="form-control" placeholder="Your name" />
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <a href="#books">Books Library</a>
+          <a href="#articles">Articles</a>
+          <a href="#community">Reader's Interaction</a>
+          <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank">Ebook Download Bot</a>
         </div>
-
-        <div class="form-group">
-          <label for="authEmail">Email</label>
-          <input type="email" id="authEmail" class="form-control" placeholder="you@example.com" required />
+        <div class="footer-col">
+          <h5>Community</h5>
+          <a href="https://t.me/YOUR_GROUP_USERNAME" target="_blank">Join Telegram</a>
+          <a href="https://youtube.com/@TheLoudLibrary" target="_blank">The Loud Library</a>
+          <a href="#top">Write &amp; Publish</a>
+          <a href="#top">About Us</a>
         </div>
+      </div>
 
-        <div class="form-group" id="passwordGroup">
-          <label for="authPassword">Password</label>
-          <input type="password" id="authPassword" class="form-control" placeholder="At least 6 characters" minlength="6" />
-        </div>
+      <div class="social-pills">
+        <a href="https://t.me/YOUR_GROUP_USERNAME" target="_blank" class="social-pill">✈️ Telegram</a>
+        <a href="https://youtube.com/@TheLoudLibrary" target="_blank" class="social-pill">▶️ YouTube</a>
+        <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="social-pill">📚 Ebook Bot</a>
+      </div>
 
-        <div id="forgotRow" style="text-align:right; margin:-8px 0 14px;">
-          <button type="button" onclick="setAuthMode('reset')" style="background:none;border:none;color:var(--muted);font-size:0.82rem;cursor:pointer;text-decoration:underline;">Forgot password?</button>
-        </div>
-
-        <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width:100%;">Log in</button>
-      </form>
-
-      <div class="auth-switch" id="authSwitchText">
-        New here? <button type="button" onclick="setAuthMode(\'signup\')">Create an account</button>
+      <div class="footer-copy">
+        Less noise. More clarity.<br />
+        © 2026 Clarified Mind. All rights reserved.
       </div>
     </div>
-  </div>
+  </footer>
 
-  <div id="toast" class="toast"></div>
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <!-- Firebase Modular SDK -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      signOut,
-      updateProfile,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+  <script>
+    // =====================================================================
+    // CONFIG: Replace with your actual Telegram Ebook Bot username (no @)
+    // =====================================================================
+    const EBOOK_BOT_USERNAME = "YOUR_EBOOK_BOT_USERNAME";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBc_5N4zhUuI_1ICslFzLUPLzp1ndTBTIY",
-      authDomain: "clarified-mind.firebaseapp.com",
-      projectId: "clarified-mind",
-      storageBucket: "clarified-mind.firebasestorage.app",
-      messagingSenderId: "197172124077",
-      appId: "1:197172124077:web:8f3e1fa6f72ac3e6eb2924",
-      measurementId: "G-WL0JG8PXD7"
-    };
+    // Helper: Creates a Telegram deep-link to open the bot with the book name
+    function getBotLink(bookTitle, slug) {
+      // Uses Telegram ?start= payload so your bot can auto-search or send the file
+      const safeSlug = encodeURIComponent(slug || bookTitle.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+      return `https://t.me/${EBOOK_BOT_USERNAME}?start=${safeSlug}`;
+    }
 
-    const app = initializeApp(firebaseConfig);
-    getAnalytics(app);
-    const auth = getAuth(app);
-
-    let currentUser = null;
-    let currentAuthMode = "login";
-    let isPreviewMode = false;
-
-    // Formspree endpoint connected to clarifiedmind.official@gmail.com
-    const AUTHOR_FORM_ENDPOINT = "https://formspree.io/f/xgayrndd";
-
-    // Approved authors directory (add approved authors here)
-    const approvedAuthors = [
-      {
-        name: "Clarified Mind Editorial",
-        role: "Founder & Editor",
-        bio: "Curating daily reading notes, book discussions, and honest essays from the Reader's interaction community.",
-        link: "mailto:clarifiedmind.official@gmail.com"
+    // Genre & Book catalog — edit or add your real books anytime!
+    const CATALOG = {
+      fiction: {
+        name: "Fiction",
+        emoji: "📖",
+        desc: "Stories that stay with you",
+        books: [
+          { title: "The Alchemist", author: "Paulo Coelho", tag: "Novel", slug: "the_alchemist" },
+          { title: "The Kite Runner", author: "Khaled Hosseini", tag: "Drama", slug: "the_kite_runner" },
+          { title: "1984", author: "George Orwell", tag: "Dystopian", slug: "1984_orwell" },
+          { title: "Norwegian Wood", author: "Haruki Murakami", tag: "Fiction", slug: "norwegian_wood" }
+        ]
       },
-      {
-        name: "Reader's interaction",
-        role: "Community Collective",
-        bio: "Voice chat recaps, roleplay notes, and insights contributed by active daily readers.",
-        link: "https://t.me/"
+      classics: {
+        name: "Classics",
+        emoji: "🏛️",
+        desc: "Timeless literature",
+        books: [
+          { title: "Jane Austen at Home", author: "Lucy Worsley", tag: "Classic Bio", slug: "jane_austen_at_home" },
+          { title: "Pride and Prejudice", author: "Jane Austen", tag: "Classic", slug: "pride_and_prejudice" },
+          { title: "Crime and Punishment", author: "Fyodor Dostoevsky", tag: "Classic", slug: "crime_and_punishment" },
+          { title: "The Great Gatsby", author: "F. Scott Fitzgerald", tag: "Classic", slug: "the_great_gatsby" }
+        ]
+      },
+      philosophy: {
+        name: "Philosophy",
+        emoji: "🧠",
+        desc: "Clarity & clear thinking",
+        books: [
+          { title: "Meditations", author: "Marcus Aurelius", tag: "Stoicism", slug: "meditations" },
+          { title: "Letters from a Stoic", author: "Seneca", tag: "Philosophy", slug: "letters_from_a_stoic" },
+          { title: "Man's Search for Meaning", author: "Viktor Frankl", tag: "Psychology", slug: "mans_search_for_meaning" },
+          { title: "The Art of Thinking Clearly", author: "Rolf Dobelli", tag: "Mindset", slug: "art_of_thinking_clearly" }
+        ]
+      },
+      selfhelp: {
+        name: "Self-Growth",
+        emoji: "🌱",
+        desc: "Habits, focus & craft",
+        books: [
+          { title: "Atomic Habits", author: "James Clear", tag: "Habits", slug: "atomic_habits" },
+          { title: "Deep Work", author: "Cal Newport", tag: "Focus", slug: "deep_work" },
+          { title: "The Psychology of Money", author: "Morgan Housel", tag: "Wealth", slug: "psychology_of_money" },
+          { title: "Show Your Work!", author: "Austin Kleon", tag: "Creativity", slug: "show_your_work" }
+        ]
+      },
+      science: {
+        name: "Science",
+        emoji: "🌌",
+        desc: "Cosmos, physics & discovery",
+        books: [
+          { title: "A Brief History of Time", author: "Stephen Hawking", tag: "Cosmology", slug: "brief_history_of_time" },
+          { title: "Sapiens", author: "Yuval Noah Harari", tag: "History", slug: "sapiens" },
+          { title: "Astrophysics for People in a Hurry", author: "Neil deGrasse Tyson", tag: "Space", slug: "astrophysics_hurry" },
+          { title: "Cosmos", author: "Carl Sagan", tag: "Science", slug: "cosmos_sagan" }
+        ]
+      },
+      biography: {
+        name: "Biography",
+        emoji: "👤",
+        desc: "Real lives, real lessons",
+        books: [
+          { title: "Wings of Fire", author: "A. P. J. Abdul Kalam", tag: "Autobiography", slug: "wings_of_fire" },
+          { title: "Steve Jobs", author: "Walter Isaacson", tag: "Biography", slug: "steve_jobs" },
+          { title: "Shoe Dog", author: "Phil Knight", tag: "Memoir", slug: "shoe_dog" },
+          { title: "Educated", author: "Tara Westover", tag: "Memoir", slug: "educated" }
+        ]
       }
-    ];
+    };
 
-    function renderAuthors() {
-      const grid = document.getElementById("authorsGrid");
-      grid.innerHTML = approvedAuthors.map(a => {
-        const initials = a.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-        return `
-          <div class="card">
-            <div class="author-header">
-              <div class="avatar">${initials}</div>
-              <div>
-                <h3 style="margin-bottom:2px;">${escapeHtml(a.name)}</h3>
-                <span class="tag">${escapeHtml(a.role)}</span>
+    const booksView = document.getElementById("booksView");
+    const backBtn = document.getElementById("backToGenres");
+    const breadcrumb = document.getElementById("booksBreadcrumb");
+    const searchInput = document.getElementById("bookSearch");
+    let currentGenreKey = null;
+
+    function renderGenres(filter = "") {
+      currentGenreKey = null;
+      backBtn.classList.remove("visible");
+      breadcrumb.textContent = "Select a genre";
+
+      const q = filter.trim().toLowerCase();
+      const entries = Object.entries(CATALOG).filter(([_, g]) =>
+        !q || g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)
+      );
+
+      if (q && entries.length === 0) {
+        // Fallback: search directly across all books
+        renderSearchResults(q);
+        return;
+      }
+
+      booksView.innerHTML = `
+        <div class="genre-grid">
+          ${entries.map(([key, g]) => `
+            <button class="genre-card" onclick="openGenre('${key}')">
+              <span class="genre-emoji">${g.emoji}</span>
+              <div class="genre-name">${g.name}</div>
+              <div class="genre-count">${g.books.length} books · ${g.desc}</div>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function openGenre(key) {
+      const genre = CATALOG[key];
+      if (!genre) return;
+      currentGenreKey = key;
+      backBtn.classList.add("visible");
+      breadcrumb.textContent = `${genre.emoji} ${genre.name}`;
+      searchInput.value = "";
+
+      renderBookCards(genre.books);
+      document.getElementById("books").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderBookCards(books) {
+      if (!books.length) {
+        booksView.innerHTML = `<p style="color:var(--text-muted); padding:12px 0;">No books matched your search.</p>`;
+        return;
+      }
+
+      booksView.innerHTML = `
+        <div class="book-grid">
+          ${books.map(b => `
+            <div class="book-card">
+              <div class="book-meta">
+                <h4>${b.title}</h4>
+                <div class="book-author">by ${b.author}</div>
+                <span class="book-tag">${b.tag}</span>
               </div>
+              <a href="${getBotLink(b.title, b.slug)}" target="_blank" rel="noopener" class="bot-btn">
+                ✈️ Get Ebook on Bot →
+              </a>
             </div>
-            <p>${escapeHtml(a.bio)}</p>
-            <a href="${escapeHtml(a.link)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="width:fit-content;">View Profile</a>
-          </div>
-        `;
-      }).join("");
+          `).join("")}
+        </div>
+      `;
     }
 
-    window.switchAuthorSubtab = function(view) {
-      document.getElementById("subtab-list").classList.toggle("active", view === "list");
-      document.getElementById("subtab-apply").classList.toggle("active", view === "apply");
-      document.getElementById("authors-list-view").style.display = view === "list" ? "block" : "none";
-      document.getElementById("authors-apply-view").style.display = view === "apply" ? "block" : "none";
-    };
-
-    window.switchTab = function(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.toggle("active", panel.id === "tab-" + tabName);
-      });
-    };
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => window.switchTab(btn.dataset.tab));
-    });
-
-    function showToast(text) {
-      const toast = document.getElementById("toast");
-      toast.textContent = text;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 3000);
-    }
-
-    // Editor Formatting
-    window.formatDoc = function(cmd, value = null) {
-      document.execCommand(cmd, false, value);
-      document.getElementById("artBodyEditor").focus();
-    };
-
-    window.insertLink = function() {
-      const url = prompt("Enter URL (https://...):");
-      if (url) document.execCommand("createLink", false, url);
-    };
-
-    function getDraftObject() {
-      return {
-        title: document.getElementById("artTitle").value,
-        subtitle: document.getElementById("artSubtitle").value,
-        category: document.getElementById("artCategory").value,
-        cover: document.getElementById("artCover").value,
-        body: document.getElementById("artBodyEditor").innerHTML
-      };
-    }
-
-    window.saveDraftManual = function() {
-      localStorage.setItem("cm_draft", JSON.stringify(getDraftObject()));
-      document.getElementById("draftStatus").textContent = "Saved just now";
-      showToast("Draft saved!");
-    };
-
-    function loadDraft() {
-      try {
-        const d = JSON.parse(localStorage.getItem("cm_draft") || "null");
-        if (!d) return;
-        document.getElementById("artTitle").value = d.title || "";
-        document.getElementById("artSubtitle").value = d.subtitle || "";
-        document.getElementById("artCategory").value = d.category || "Philosophy";
-        document.getElementById("artCover").value = d.cover || "";
-        document.getElementById("artBodyEditor").innerHTML = d.body || "";
-      } catch {}
-    }
-
-    window.clearDraft = function() {
-      if (!confirm("Clear this draft?")) return;
-      document.getElementById("artTitle").value = "";
-      document.getElementById("artSubtitle").value = "";
-      document.getElementById("artCover").value = "";
-      document.getElementById("artBodyEditor").innerHTML = "";
-      localStorage.removeItem("cm_draft");
-      document.getElementById("draftStatus").textContent = "Draft cleared";
-    };
-
-    window.toggleEditorPreview = function() {
-      isPreviewMode = !isPreviewMode;
-      const writeArea = document.getElementById("editorWriteArea");
-      const previewArea = document.getElementById("editorPreviewArea");
-      const btn = document.getElementById("togglePreviewBtn");
-
-      if (isPreviewMode) {
-        document.getElementById("prevTitle").textContent = document.getElementById("artTitle").value || "Untitled Article";
-        document.getElementById("prevSubtitle").textContent = document.getElementById("artSubtitle").value || "";
-        document.getElementById("prevCategory").textContent = document.getElementById("artCategory").value;
-        document.getElementById("prevContent").innerHTML = document.getElementById("artBodyEditor").innerHTML || "<em>Nothing written yet...</em>";
-        const cover = document.getElementById("artCover").value.trim();
-        const img = document.getElementById("prevCoverImg");
-        if (cover) { img.src = cover; img.style.display = "block"; } else { img.style.display = "none"; }
-        writeArea.style.display = "none";
-        previewArea.classList.add("active");
-        btn.textContent = "Back to Edit";
-      } else {
-        writeArea.style.display = "block";
-        previewArea.classList.remove("active");
-        btn.textContent = "Preview";
-      }
-    };
-
-    // Autosave on typing
-    ["artTitle", "artSubtitle", "artCover", "artBodyEditor"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
-        localStorage.setItem("cm_draft", JSON.stringify(getDraftObject()));
-        document.getElementById("draftStatus").textContent = "Draft saved";
-      });
-    });
-
-    // Author Application Form Submit (Formspree)
-    document.getElementById("authorApplyForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("authorAppMsg");
-      const btn = document.getElementById("appSubmitBtn");
-
-      const payload = {
-        name: document.getElementById("appName").value.trim(),
-        email: document.getElementById("appEmail").value.trim(),
-        profile: document.getElementById("appProfile").value.trim(),
-        why: document.getElementById("appWhy").value.trim(),
-        help: document.getElementById("appHelp").value.trim(),
-        _subject: `Author Application: ${document.getElementById("appName").value.trim()}`,
-        submittedAt: new Date().toISOString()
-      };
-
-      btn.disabled = true;
-      btn.textContent = "Submitting...";
-      msg.className = "auth-msg";
-
-      try {
-        const res = await fetch(AUTHOR_FORM_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) {
-          throw new Error("Submission failed");
-        }
-
-        msg.className = "auth-msg success";
-        msg.textContent = "Application submitted! Your application is under review. You'll receive an update on " + payload.email + ".";
-        e.target.reset();
-        showToast("Application submitted!");
-      } catch (err) {
-        msg.className = "auth-msg error";
-        msg.textContent = "Could not submit right now. Please try again or email clarifiedmind.official@gmail.com.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Submit Application";
-      }
-    });
-
-    // Auth Modal
-    window.openAuthModal = function(mode = "login") {
-      setAuthMode(mode);
-      document.getElementById("authModal").classList.add("open");
-    };
-
-    window.closeAuthModal = function() {
-      document.getElementById("authModal").classList.remove("open");
-      clearAuthMessage();
-    };
-
-    document.getElementById("authModal").addEventListener("click", (e) => {
-      if (e.target.id === "authModal") window.closeAuthModal();
-    });
-
-    function clearAuthMessage() {
-      const msg = document.getElementById("authMessage");
-      msg.className = "auth-msg";
-      msg.textContent = "";
-    }
-
-    function showAuthMessage(text, type = "error") {
-      const msg = document.getElementById("authMessage");
-      msg.className = "auth-msg " + type;
-      msg.textContent = text;
-    }
-
-    window.setAuthMode = function(mode) {
-      currentAuthMode = mode;
-      clearAuthMessage();
-
-      const title = document.getElementById("authTitle");
-      const sub = document.getElementById("authSubtitle");
-      const nameGroup = document.getElementById("nameGroup");
-      const passwordGroup = document.getElementById("passwordGroup");
-      const passwordInput = document.getElementById("authPassword");
-      const forgotRow = document.getElementById("forgotRow");
-      const submitBtn = document.getElementById("authSubmitBtn");
-      const switchText = document.getElementById("authSwitchText");
-
-      if (mode === "login") {
-        title.textContent = "Welcome back";
-        sub.textContent = "Log in to your Clarified Mind account.";
-        nameGroup.style.display = "none";
-        passwordGroup.style.display = "block";
-        passwordInput.required = true;
-        forgotRow.style.display = "block";
-        submitBtn.textContent = "Log in";
-        switchText.innerHTML = 'New here? <button type="button" onclick="setAuthMode(\'signup\')">Create an account</button>';
-      } else if (mode === "signup") {
-        title.textContent = "Create account";
-        sub.textContent = "Join Clarified Mind to write and save articles.";
-        nameGroup.style.display = "block";
-        passwordGroup.style.display = "block";
-        passwordInput.required = true;
-        forgotRow.style.display = "none";
-        submitBtn.textContent = "Sign up";
-        switchText.innerHTML = 'Already have an account? <button type="button" onclick="setAuthMode(\'login\')">Log in</button>';
-      } else if (mode === "reset") {
-        title.textContent = "Reset password";
-        sub.textContent = "Enter your email and we'll send you a reset link.";
-        nameGroup.style.display = "none";
-        passwordGroup.style.display = "none";
-        passwordInput.required = false;
-        forgotRow.style.display = "none";
-        submitBtn.textContent = "Send reset link";
-        switchText.innerHTML = 'Remembered it? <button type="button" onclick="setAuthMode(\'login\')">Back to Log in</button>';
-      }
-    };
-
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearAuthMessage();
-
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const name = document.getElementById("authName").value.trim();
-      const submitBtn = document.getElementById("authSubmitBtn");
-
-      submitBtn.disabled = true;
-
-      try {
-        if (currentAuthMode === "signup") {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          if (name) {
-            await updateProfile(cred.user, { displayName: name });
-            document.getElementById("userDisplayName").textContent = name;
+    function renderSearchResults(q) {
+      const matches = [];
+      Object.values(CATALOG).forEach(g => {
+        g.books.forEach(b => {
+          if (b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.tag.toLowerCase().includes(q)) {
+            matches.push(b);
           }
-          showToast("Account created! Welcome to Clarified Mind.");
-          window.closeAuthModal();
-          document.getElementById("authForm").reset();
-        } else if (currentAuthMode === "login") {
-          await signInWithEmailAndPassword(auth, email, password);
-          showToast("Logged in successfully.");
-          window.closeAuthModal();
-          document.getElementById("authForm").reset();
-        } else if (currentAuthMode === "reset") {
-          await sendPasswordResetEmail(auth, email);
-          showAuthMessage("Reset link sent! Check your inbox (and spam folder).", "success");
-        }
-      } catch (err) {
-        let friendly = err.message;
-        if (err.code === "auth/email-already-in-use") friendly = "This email is already registered. Try logging in.";
-        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") friendly = "Incorrect email or password.";
-        if (err.code === "auth/user-not-found") friendly = "No account found with this email.";
-        if (err.code === "auth/weak-password") friendly = "Password should be at least 6 characters.";
-        showAuthMessage(friendly, "error");
-      } finally {
-        submitBtn.disabled = false;
-      }
+        });
+      });
+      backBtn.classList.add("visible");
+      breadcrumb.textContent = `Search results for "${q}"`;
+      renderBookCards(matches);
+    }
+
+    backBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderGenres();
     });
 
-    window.logoutUser = async function() {
-      await signOut(auth);
-      showToast("Logged out.");
-    };
-
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      const authBtns = document.getElementById("authButtons");
-      const userPill = document.getElementById("userPill");
-      const userNameEl = document.getElementById("userDisplayName");
-      const writeBanner = document.getElementById("writeAuthBanner");
-
-      if (user) {
-        authBtns.style.display = "none";
-        userPill.style.display = "flex";
-        userNameEl.textContent = user.displayName || user.email.split("@")[0];
-        writeBanner.style.display = "none";
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        currentGenreKey ? openGenre(currentGenreKey) : renderGenres();
+        return;
+      }
+      if (currentGenreKey) {
+        const filtered = CATALOG[currentGenreKey].books.filter(b =>
+          b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
+        );
+        renderBookCards(filtered);
       } else {
-        authBtns.style.display = "flex";
-        userPill.style.display = "none";
-        writeBanner.style.display = "flex";
+        renderSearchResults(q);
       }
     });
 
-    // Articles
-    const defaultArticles = [
-      {
-        title: "Why Clarity Matters More Than Information",
-        subtitle: "Slowing down to read one page beats scrolling through a hundred headlines.",
-        category: "Philosophy",
-        cover: "",
-        body: "We are surrounded by opinions, clips, and summaries—yet clear thinking is rarer than ever. Slowing down to read one page carefully builds sharper clarity than scrolling through a hundred headlines.",
-        author: "Clarified Mind",
-        date: "Dec 2026"
-      }
-    ];
+    // Initial render
+    renderGenres();
 
-    function getArticles() {
-      try {
-        const saved = JSON.parse(localStorage.getItem("cm_articles") || "null");
-        return saved && saved.length ? saved : defaultArticles;
-      } catch {
-        return defaultArticles;
-      }
-    }
+    // ── Drawer & Theme Toggle ──
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const openDrawer = () => { drawer.classList.add("open"); backdrop.classList.add("open"); };
+    const closeDrawer = () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); };
 
-    function renderArticles() {
-      const list = document.getElementById("articlesList");
-      const articles = getArticles();
-      list.innerHTML = articles.map(a => `
-        <article class="card">
-          ${a.cover ? `<img src="${escapeHtml(a.cover)}" class="card-cover" alt="${escapeHtml(a.title)}" />` : ""}
-          <span class="tag">${escapeHtml(a.category)}</span>
-          <h3>${escapeHtml(a.title)}</h3>
-          <p>${escapeHtml(a.subtitle || a.body.replace(/<[^>]+>/g, "").slice(0, 140))}</p>
-          <div class="card-meta">
-            <span>By ${escapeHtml(a.author)}</span>
-            <span>${escapeHtml(a.date)}</span>
-          </div>
-        </article>
-      `).join("");
-    }
+    document.getElementById("openDrawer").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeDrawer));
 
-    window.publishArticle = function() {
-      if (!currentUser) {
-        window.openAuthModal("login");
-        return;
-      }
-      const title = document.getElementById("artTitle").value.trim();
-      const subtitle = document.getElementById("artSubtitle").value.trim();
-      const category = document.getElementById("artCategory").value;
-      const cover = document.getElementById("artCover").value.trim();
-      const body = document.getElementById("artBodyEditor").innerHTML.trim();
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "🌙" : "☀️";
+    });
 
-      if (!title || !body) {
-        showToast("Please add a title and article body.");
-        return;
-      }
+    // ── Carousel Progress Bar ──
+    const track = document.getElementById("carouselTrack");
+    const progress = document.getElementById("carouselProgress");
+    track.addEventListener("scroll", () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const pct = max > 0 ? 25 + (track.scrollLeft / max) * 75 : 100;
+      progress.style.width = `${pct}%`;
+    });
 
-      const author = currentUser.displayName || currentUser.email.split("@")[0];
-      const date = new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" });
-
-      const articles = getArticles();
-      articles.unshift({ title, subtitle, category, cover, body, author, date });
-      localStorage.setItem("cm_articles", JSON.stringify(articles));
-
-      localStorage.removeItem("cm_draft");
-      document.getElementById("artTitle").value = "";
-      document.getElementById("artSubtitle").value = "";
-      document.getElementById("artCover").value = "";
-      document.getElementById("artBodyEditor").innerHTML = "";
-      if (isPreviewMode) window.toggleEditorPreview();
-
-      renderArticles();
-      window.switchTab("articles");
-      showToast("Article published!");
-    };
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
-    }
-
-    loadDraft();
-    renderAuthors();
-    renderArticles();
+    // ── Scroll to Top ──
+    const scrollTopBtn = document.getElementById("scrollTop");
+    window.addEventListener("scroll", () => {
+      scrollTopBtn.classList.toggle("show", window.scrollY > 360);
+    });
+    scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   </script>
 </body>
 </html>
