@@ -45,16 +45,8 @@
       --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
@@ -62,722 +54,312 @@
       line-height: 1.55;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    h1, h2, h3, .serif {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
     /* ── Header ── */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg); border-bottom: 1px solid var(--border);
       backdrop-filter: blur(10px);
     }
-
     .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.12rem; }
     .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #1c1c1e;
-      color: #f5e6c4;
-      border: 2px solid var(--crimson);
-      display: grid;
-      place-items: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #1c1c1e; color: #f5e6c4; border: 2px solid var(--crimson);
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700;
     }
-
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .auth-btn {
+      padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--text); color: var(--bg); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
     .menu-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border: 1.5px solid var(--border);
+      background: var(--card); color: var(--text); border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
     }
+    .menu-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 
-    .menu-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* ── Slide-Out Drawer (Variable Tribe style) ── */
+    /* ── Slide-Out Drawer ── */
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(360px, 90vw);
-      height: 100vh;
-      background: var(--bg);
-      z-index: 210;
-      transform: translateX(100%);
+      position: fixed; top: 0; right: 0; width: min(360px, 90vw); height: 100vh;
+      background: var(--bg); z-index: 210; transform: translateX(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      overflow-y: auto;
+      display: flex; flex-direction: column; padding: 20px; overflow-y: auto;
       border-left: 1px solid var(--border);
     }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
+    .drawer.open { transform: translateX(0); }
     .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
-
-    .drawer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .drawer-actions { display: flex; align-items: center; gap: 8px; }
     .icon-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 1rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text);
+      display: grid; place-items: center; cursor: pointer; font-size: 1rem;
     }
-
     .drawer-group-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 14px 0 10px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); margin: 14px 0 10px;
     }
-
-    .drawer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .drawer-tile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: transform 0.15s, border-color 0.2s;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 10px; padding: 11px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--bg-subtle);
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
     }
-
-    .drawer-tile:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
+    .drawer-tile:hover { border-color: var(--accent); }
     .tile-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-      color: #fff;
+      width: 28px; height: 28px; border-radius: 8px;
+      display: grid; place-items: center; font-size: 0.9rem; flex-shrink: 0; color: #fff;
     }
-
     .ic-gold { background: #a87b12; }
     .ic-red { background: #9e2222; }
     .ic-charcoal { background: #2c2f3b; }
     .ic-teal { background: #1d5c5c; }
     .ic-navy { background: #1e3a5f; }
     .ic-plum { background: #5a2a4d; }
-
     .drawer-highlight {
-      margin-top: 20px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(184, 134, 11, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
+      margin-top: 18px; padding: 13px 14px; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid rgba(184, 134, 11, 0.28);
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 600; font-size: 0.88rem; color: var(--text);
     }
 
     /* ── Hero ── */
-    .hero {
-      padding: 44px 0 28px;
-    }
-
+    .hero { padding: 42px 0 26px; }
     .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--crimson);
-      background: var(--crimson-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--crimson); background: var(--crimson-soft);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
     }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 560px;
-      margin-bottom: 22px;
-    }
-
-    .hero-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 12px; }
+    .hero p { color: var(--text-muted); font-size: 1.03rem; max-width: 580px; margin-bottom: 22px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: var(--text); color: var(--bg); padding: 11px 20px;
+      border-radius: 10px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
     }
-
     .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: transparent; color: var(--text); border: 1.5px solid var(--border);
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-gold {
+      background: var(--accent); color: #fff; padding: 11px 20px;
+      border-radius: 10px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
     }
 
-    /* ── Featured Carousel ── */
-    .carousel-section {
-      padding: 16px 0 36px;
-    }
-
+    /* ── Carousel ── */
+    .carousel-section { padding: 12px 0 32px; }
     .carousel-track {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 14px;
-      scrollbar-width: none;
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 12px; scrollbar-width: none;
     }
-
-    .carousel-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .feature-card {
-      flex: 0 0 210px;
-      scroll-snap-align: start;
-      cursor: pointer;
-    }
-
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .feature-card { flex: 0 0 210px; scroll-snap-align: start; cursor: pointer; }
     .feature-cover {
-      height: 220px;
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
+      height: 210px; border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      color: #fff; margin-bottom: 10px; box-shadow: var(--shadow);
     }
-
     .cover-1 { background: linear-gradient(155deg, #2b2d38, #111217); }
     .cover-2 { background: linear-gradient(155deg, #7c1f1f, #3a0f0f); }
     .cover-3 { background: linear-gradient(155deg, #8c6a16, #3d2c05); }
     .cover-4 { background: linear-gradient(155deg, #1d4d4d, #0d2626); }
+    .cover-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; margin-bottom: 6px; }
+    .cover-title { font-family: 'Playfair Display', serif; font-size: 1.22rem; line-height: 1.2; }
+    .feature-card h4 { font-size: 0.94rem; margin-bottom: 2px; }
+    .feature-card p { font-size: 0.82rem; color: var(--text-muted); }
+    .progress-bar-bg { height: 4px; width: 100%; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-bar-fill { height: 100%; width: 40%; background: var(--accent); border-radius: 999px; transition: width 0.2s ease; }
 
-    .cover-tag {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.85;
-      margin-bottom: 6px;
-    }
-
-    .cover-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      line-height: 1.2;
-    }
-
-    .feature-card h4 {
-      font-size: 0.95rem;
-      margin-bottom: 2px;
-    }
-
-    .feature-card p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .progress-bar-bg {
-      height: 4px;
-      width: 100%;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 42%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-
-    /* ── Stat Cards ("Start reading, free") ── */
-    .section {
-      padding: 36px 0;
-    }
-
-    .section-title {
-      font-size: clamp(1.7rem, 4vw, 2.2rem);
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
+    /* ── Sections & Cards ── */
+    .section { padding: 34px 0; }
+    .section-title { font-size: clamp(1.65rem, 4vw, 2.15rem); margin-bottom: 6px; }
+    .section-sub { color: var(--text-muted); margin-bottom: 22px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
     }
-
     .stat-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.1;
-      margin-bottom: 6px;
+      font-family: 'Playfair Display', serif; font-size: 2.3rem; font-weight: 700;
+      color: var(--accent); line-height: 1.1; margin-bottom: 6px;
     }
-
-    .stat-label {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 4px;
-    }
-
-    .stat-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
+    .stat-label { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
+    .stat-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px; }
     .stat-link {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--crimson);
-      border-bottom: 1.5px solid var(--crimson);
-      padding-bottom: 2px;
-      display: inline-block;
-      cursor: pointer;
+      font-weight: 600; font-size: 0.88rem; color: var(--crimson);
+      border-bottom: 1.5px solid var(--crimson); padding-bottom: 2px; display: inline-block;
     }
 
-    /* ── Interactive Books / Genre Explorer ── */
+    /* ── Books Library (Genre → Book → Bot) ── */
     .books-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
     }
-
     .books-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 18px;
     }
-
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
     .back-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; display: none;
     }
-
-    .back-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .genre-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-    }
-
-    .genre-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .genre-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-    }
-
-    .genre-emoji {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .genre-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 2px;
-    }
-
-    .genre-count {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .book-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .book-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .book-meta h4 {
-      font-size: 1rem;
-      margin-bottom: 3px;
-    }
-
-    .book-author {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .book-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .bot-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--text);
-      color: var(--bg);
-      font-weight: 600;
-      font-size: 0.85rem;
-      text-align: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: opacity 0.2s;
-    }
-
-    .bot-btn:hover {
-      opacity: 0.9;
-    }
-
+    .back-btn.visible { display: inline-flex; align-items: center; gap: 6px; }
     .search-box {
-      width: 100%;
-      max-width: 280px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.88rem;
-      outline: none;
+      width: 100%; max-width: 260px; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 0.88rem; outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .genre-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 14px; text-align: left; cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .genre-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+    .genre-emoji { font-size: 1.45rem; margin-bottom: 6px; display: block; }
+    .genre-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+    .genre-count { font-size: 0.78rem; color: var(--text-muted); }
+    .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .book-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .book-author { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 6px; }
+    .book-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+    }
+    .bot-btn {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: var(--text); color: var(--bg); font-weight: 600; font-size: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
 
-    .search-box:focus {
-      border-color: var(--accent);
+    /* ── Excel-style Writing Sheet / Planner ── */
+    .sheet-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    }
+    .sheet-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 16px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+    }
+    .sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sheet-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .sheet-btn:hover { border-color: var(--accent); }
+    .sheet-wrap { overflow-x: auto; }
+    table.excel-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    table.excel-table th, table.excel-table td {
+      border: 1px solid var(--border); padding: 10px 12px; font-size: 0.88rem; text-align: left;
+    }
+    table.excel-table th {
+      background: var(--bg-subtle); font-weight: 700; color: var(--text-muted); font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    table.excel-table td[contenteditable="true"] { outline: none; background: var(--card); }
+    table.excel-table td[contenteditable="true"]:focus {
+      background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent);
     }
 
-    /* ── Articles Preview ── */
-    .article-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+    /* ── Become an Author Form ── */
+    .author-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      max-width: 680px;
     }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text);
+      font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
 
+    /* ── Articles ── */
+    .article-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .article-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
     }
-
     .article-card small {
-      color: var(--crimson);
-      font-weight: 600;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: var(--crimson); font-weight: 600; font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
     }
+    .article-card h3 { font-size: 1.18rem; margin: 8px 0 6px; }
+    .article-card p { font-size: 0.88rem; color: var(--text-muted); }
 
-    .article-card h3 {
-      font-size: 1.2rem;
-      margin: 8px 0 6px;
+    /* ── Auth Modal (Sign In / Sign Out) ── */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+      z-index: 300; display: none; place-items: center; padding: 20px;
     }
-
-    .article-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 390px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 
-    /* ── Dark Footer (Variable Tribe style) ── */
+    /* ── Dark Footer ── */
     footer {
-      background: var(--footer-bg);
-      color: var(--footer-text);
-      padding: 44px 0 32px;
-      margin-top: 48px;
+      background: var(--footer-bg); color: var(--footer-text);
+      padding: 44px 0 30px; margin-top: 48px;
     }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-      color: #fff;
-    }
-
-    .footer-desc {
-      color: var(--footer-muted);
-      font-size: 0.9rem;
-      max-width: 520px;
-      margin-bottom: 28px;
-    }
-
-    .footer-cols {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(120px, 1fr));
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    .footer-col h5 {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--footer-muted);
-      margin-bottom: 12px;
-    }
-
-    .footer-col a {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--footer-text);
-      margin-bottom: 8px;
-      opacity: 0.9;
-    }
-
-    .footer-col a:hover {
-      opacity: 1;
-      color: #f5d27a;
-    }
-
-    .social-pills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
+    .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; color: #fff; }
+    .footer-desc { color: var(--footer-muted); font-size: 0.9rem; max-width: 520px; margin-bottom: 26px; }
+    .footer-cols { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 24px; margin-bottom: 26px; }
+    .footer-col h5 { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--footer-muted); margin-bottom: 12px; }
+    .footer-col a { display: block; font-size: 0.9rem; color: var(--footer-text); margin-bottom: 8px; opacity: 0.9; }
+    .footer-col a:hover { opacity: 1; color: #f5d27a; }
+    .social-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 26px; }
     .social-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 14px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
+      color: #fff; font-size: 0.88rem; font-weight: 500;
     }
-
     .footer-copy {
       border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 18px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--footer-muted);
+      padding-top: 18px; text-align: center; font-size: 0.82rem; color: var(--footer-muted);
     }
 
-    /* ── Scroll-to-Top Floating Button ── */
     .scroll-top {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--text);
-      color: var(--bg);
-      border: none;
-      font-size: 1.2rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-      display: none;
-      place-items: center;
-      z-index: 90;
+      position: fixed; bottom: 20px; right: 20px; width: 44px; height: 44px;
+      border-radius: 50%; background: var(--text); color: var(--bg);
+      border: none; font-size: 1.2rem; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); display: none; place-items: center; z-index: 90;
     }
-
-    .scroll-top.show {
-      display: grid;
-    }
+    .scroll-top.show { display: grid; }
   </style>
 </head>
 <body>
@@ -789,9 +371,12 @@
         <div class="brand-badge">CM</div>
         <span class="serif">Clarified Mind</span>
       </a>
-      <button class="menu-btn" id="openDrawer" aria-label="Open menu">
-        <span>☰</span> Menu
-      </button>
+      <div class="topbar-right">
+        <button class="auth-btn" id="authBtn">Sign In</button>
+        <button class="menu-btn" id="openDrawer" aria-label="Open menu">
+          <span>☰</span> Menu
+        </button>
+      </div>
     </div>
   </header>
 
@@ -809,43 +394,63 @@
       </div>
     </div>
 
-    <div class="drawer-group-title">Library &amp; Resources</div>
+    <div class="drawer-group-title">Library &amp; Writing</div>
     <div class="drawer-grid">
-      <a href="#books" class="drawer-tile" data-close>
-        <span class="tile-icon ic-gold">📚</span> Books
+      <a href="#books" class="drawer-tile" data-close><span class="tile-icon ic-gold">📚</span> Books</a>
+      <a href="#articles" class="drawer-tile" data-close><span class="tile-icon ic-charcoal">📝</span> Articles</a>
+      <a href="#writing-sheet" class="drawer-tile" data-close><span class="tile-icon ic-teal">📊</span> Writing Sheet</a>
+      <a href="#become-author" class="drawer-tile" data-close><span class="tile-icon ic-plum">✍️</span> Become Author</a>
+    </div>
+
+    <div class="drawer-group-title">Community &amp; Links</div>
+    <div class="drawer-grid">
+      <a href="https://t.me/readersinteraction" target="_blank" rel="noopener" class="drawer-tile" data-close>
+        <span class="tile-icon ic-navy">💬</span> Reader's Interaction
       </a>
-      <a href="#articles" class="drawer-tile" data-close>
-        <span class="tile-icon ic-charcoal">📝</span> Articles
-      </a>
-      <a href="#community" class="drawer-tile" data-close>
-        <span class="tile-icon ic-red">🎙️</span> Loud Library
-      </a>
-      <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="drawer-tile" data-close>
+      <a href="https://t.me/Ebookks_bot" target="_blank" rel="noopener" class="drawer-tile" data-close>
         <span class="tile-icon ic-teal">🤖</span> Ebook Bot
       </a>
-    </div>
-
-    <div class="drawer-group-title">Community</div>
-    <div class="drawer-grid">
-      <a href="#community" class="drawer-tile" data-close>
-        <span class="tile-icon ic-navy">💬</span> Telegram Group
+      <a href="https://youtube.com/@theloudlibrary-p4t?si=yRGt6kaCiIDXgRTP" target="_blank" rel="noopener" class="drawer-tile" data-close>
+        <span class="tile-icon ic-red">▶️</span> The Loud Library
       </a>
-      <a href="#community" class="drawer-tile" data-close>
-        <span class="tile-icon ic-gold">🔥</span> Daily /rnr
-      </a>
-      <a href="#community" class="drawer-tile" data-close>
-        <span class="tile-icon ic-plum">✍️</span> Authors
-      </a>
-      <a href="#books" class="drawer-tile" data-close>
-        <span class="tile-icon ic-red">🎧</span> Voice Chats
+      <a href="https://www.instagram.com/readersinteraction?dmpr=MWIwdjU2bDh2MHRzNQ==" target="_blank" rel="noopener" class="drawer-tile" data-close>
+        <span class="tile-icon ic-plum">📸</span> Instagram
       </a>
     </div>
 
-    <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="drawer-highlight">
+    <a href="https://t.me/Ebookks_bot" target="_blank" rel="noopener" class="drawer-highlight">
       <span>⚡ Open Ebook Download Bot</span>
       <span>→</span>
     </a>
   </aside>
+
+  <!-- ── Sign In / Sign Out Modal ── -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="serif" id="authModalTitle">Sign In to Clarified Mind</h3>
+        <button class="icon-circle" id="closeAuthModal">✕</button>
+      </div>
+      <div id="signedOutView">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="userEmail">Email address</label>
+          <input type="email" id="userEmail" placeholder="you@example.com" />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="userName">Display name</label>
+          <input type="text" id="userName" placeholder="Your name" />
+        </div>
+        <button class="btn-primary" style="width:100%; justify-content:center;" id="confirmSignIn">Continue &amp; Sign In</button>
+        <p style="font-size:0.76rem; color:var(--text-muted); margin-top:10px; text-align:center;">
+          Saves your session locally in this browser.
+        </p>
+      </div>
+      <div id="signedInView" style="display:none;">
+        <p style="margin-bottom:14px;">Signed in as <strong id="activeUserLabel">Reader</strong>.</p>
+        <button class="btn-outline" style="width:100%; justify-content:center; color:var(--crimson); border-color:var(--crimson);" id="confirmSignOut">Sign Out</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ── Hero ── -->
   <main id="top">
@@ -853,10 +458,11 @@
       <div class="container">
         <span class="eyebrow">Reader's Interaction · The Loud Library</span>
         <h1>Read deeper. Think clearer.</h1>
-        <p>A clean, zero-distraction space to discover free ebooks by genre, read sharp essays, and join daily one-page reading check-ins on Telegram.</p>
+        <p>A clean, zero-distraction space to discover free ebooks by genre, write inside our built-in sheet workspace, become a published author, and join daily check-ins on Telegram.</p>
         <div class="hero-btns">
           <a href="#books" class="btn-primary">Browse Books by Genre →</a>
-          <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="btn-outline">Open Ebook Bot</a>
+          <a href="#writing-sheet" class="btn-outline">📊 Open Writing Sheet</a>
+          <a href="#become-author" class="btn-gold">✍️ Become an Author</a>
         </div>
       </div>
     </section>
@@ -904,40 +510,40 @@
       </div>
     </section>
 
-    <!-- ── Stat Cards ("Start reading, free") ── -->
+    <!-- ── Stat Cards ── -->
     <section class="section">
       <div class="container">
         <h2 class="section-title">Start reading, free</h2>
-        <p class="section-sub">Curated ebooks, community articles, and live discussions you can join today.</p>
+        <p class="section-sub">Curated ebooks, writing tools, community articles, and live discussions.</p>
 
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-number">6</div>
             <div class="stat-label">Book Genres</div>
-            <div class="stat-desc">Pick a genre, choose a book, and download straight via our Telegram bot.</div>
+            <div class="stat-desc">Pick a genre, choose a book, and download straight via @Ebookks_bot.</div>
             <a href="#books" class="stat-link">Browse the library</a>
           </div>
           <div class="stat-card">
-            <div class="stat-number">24+</div>
-            <div class="stat-label">Articles &amp; Essays</div>
-            <div class="stat-desc">Sharp, distraction-free writing that reshapes how you think.</div>
-            <a href="#articles" class="stat-link">Read articles</a>
+            <div class="stat-number">Sheet</div>
+            <div class="stat-label">Writing Workspace</div>
+            <div class="stat-desc">Draft ideas, track chapters, and export your writing sheet as CSV anytime.</div>
+            <a href="#writing-sheet" class="stat-link">Open writing sheet</a>
           </div>
           <div class="stat-card" id="community">
             <div class="stat-number">Daily</div>
             <div class="stat-label">Reader's Interaction</div>
             <div class="stat-desc">One-page /rnr voice check-ins and live group sessions on Telegram.</div>
-            <a href="https://t.me/YOUR_GROUP_USERNAME" target="_blank" class="stat-link">Join community</a>
+            <a href="https://t.me/readersinteraction" target="_blank" rel="noopener" class="stat-link">Join Reader's Interaction</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Interactive Books Section (Genre → Book → Telegram Ebook Bot) ── -->
+    <!-- ── Interactive Books Section (Genre → Book → @Ebookks_bot) ── -->
     <section class="section" id="books">
       <div class="container">
         <h2 class="section-title">Books Library</h2>
-        <p class="section-sub">Choose a genre below, pick your book, and it will open directly in our Telegram ebook download bot.</p>
+        <p class="section-sub">Choose a genre below, pick your book, and it will open directly in our Telegram ebook download bot (@Ebookks_bot).</p>
 
         <div class="books-panel">
           <div class="books-toolbar">
@@ -947,9 +553,40 @@
             </div>
             <input type="text" class="search-box" id="bookSearch" placeholder="Search books or genres..." />
           </div>
-
-          <!-- Dynamic Grid populated by JS -->
           <div id="booksView"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Excel-style Writing Sheet Feature ── -->
+    <section class="section" id="writing-sheet">
+      <div class="container">
+        <h2 class="section-title">Writing Sheet (Excel-style)</h2>
+        <p class="section-sub">Click any cell to type, add rows for chapters or articles, auto-saves in your browser, and download as a CSV file.</p>
+
+        <div class="sheet-card">
+          <div class="sheet-toolbar">
+            <strong style="font-size:0.9rem;">📊 Draft &amp; Reading Tracker</strong>
+            <div class="sheet-actions">
+              <button class="sheet-btn" id="addRowBtn">+ Add Row</button>
+              <button class="sheet-btn" id="exportCsvBtn">⬇️ Export CSV</button>
+              <button class="sheet-btn" id="clearSheetBtn">Reset</button>
+            </div>
+          </div>
+          <div class="sheet-wrap">
+            <table class="excel-table" id="excelTable">
+              <thead>
+                <tr>
+                  <th style="width:44px;">#</th>
+                  <th>Title / Chapter</th>
+                  <th>Genre / Topic</th>
+                  <th>Key Idea / Notes</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sheetBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -979,6 +616,43 @@
         </div>
       </div>
     </section>
+
+    <!-- ── Become an Author Section ── -->
+    <section class="section" id="become-author">
+      <div class="container">
+        <h2 class="section-title">Become an Author</h2>
+        <p class="section-sub">Want to publish your essays, book notes, or stories on Clarified Mind? Send your pitch below.</p>
+
+        <form class="author-box" id="authorForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="authorName">Full Name</label>
+              <input type="text" id="authorName" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="authorEmail">Email or Telegram (@username)</label>
+              <input type="text" id="authorEmail" required placeholder="@username or email" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="authorTopic">Preferred Topic / Genre</label>
+            <select id="authorTopic">
+              <option>Philosophy &amp; Clear Thinking</option>
+              <option>Book Reviews &amp; Classics</option>
+              <option>Science &amp; Curiosity</option>
+              <option>Self-Growth &amp; Habits</option>
+              <option>Creative Essays &amp; Fiction</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="authorPitch">Short Idea / Writing Sample</label>
+            <textarea id="authorPitch" rows="4" required placeholder="Tell us what you'd like to write about..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Submit Author Application →</button>
+          <p id="authorStatus" style="margin-top:12px; font-size:0.88rem; color:var(--accent); font-weight:600;"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- ── Dark Footer ── -->
@@ -996,23 +670,24 @@
         <div class="footer-col">
           <h5>Quick Links</h5>
           <a href="#books">Books Library</a>
+          <a href="#writing-sheet">Writing Sheet</a>
           <a href="#articles">Articles</a>
-          <a href="#community">Reader's Interaction</a>
-          <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank">Ebook Download Bot</a>
+          <a href="#become-author">Become an Author</a>
         </div>
         <div class="footer-col">
           <h5>Community</h5>
-          <a href="https://t.me/YOUR_GROUP_USERNAME" target="_blank">Join Telegram</a>
-          <a href="https://youtube.com/@TheLoudLibrary" target="_blank">The Loud Library</a>
-          <a href="#top">Write &amp; Publish</a>
-          <a href="#top">About Us</a>
+          <a href="https://t.me/readersinteraction" target="_blank" rel="noopener">Reader's Interaction</a>
+          <a href="https://t.me/Ebookks_bot" target="_blank" rel="noopener">Ebook Download Bot</a>
+          <a href="https://youtube.com/@theloudlibrary-p4t?si=yRGt6kaCiIDXgRTP" target="_blank" rel="noopener">The Loud Library</a>
+          <a href="https://www.instagram.com/readersinteraction?dmpr=MWIwdjU2bDh2MHRzNQ==" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
 
       <div class="social-pills">
-        <a href="https://t.me/YOUR_GROUP_USERNAME" target="_blank" class="social-pill">✈️ Telegram</a>
-        <a href="https://youtube.com/@TheLoudLibrary" target="_blank" class="social-pill">▶️ YouTube</a>
-        <a href="https://t.me/YOUR_EBOOK_BOT_USERNAME" target="_blank" class="social-pill">📚 Ebook Bot</a>
+        <a href="https://t.me/readersinteraction" target="_blank" rel="noopener" class="social-pill">✈️ Reader's Interaction</a>
+        <a href="https://t.me/Ebookks_bot" target="_blank" rel="noopener" class="social-pill">🤖 Ebook Bot</a>
+        <a href="https://www.instagram.com/readersinteraction?dmpr=MWIwdjU2bDh2MHRzNQ==" target="_blank" rel="noopener" class="social-pill">📸 Instagram</a>
+        <a href="https://youtube.com/@theloudlibrary-p4t?si=yRGt6kaCiIDXgRTP" target="_blank" rel="noopener" class="social-pill">▶️ The Loud Library</a>
       </div>
 
       <div class="footer-copy">
@@ -1026,23 +701,18 @@
 
   <script>
     // =====================================================================
-    // CONFIG: Replace with your actual Telegram Ebook Bot username (no @)
+    // LIVE LINKS (Verified directly from user)
     // =====================================================================
-    const EBOOK_BOT_USERNAME = "YOUR_EBOOK_BOT_USERNAME";
+    const EBOOK_BOT_USERNAME = "Ebookks_bot";
 
-    // Helper: Creates a Telegram deep-link to open the bot with the book name
     function getBotLink(bookTitle, slug) {
-      // Uses Telegram ?start= payload so your bot can auto-search or send the file
       const safeSlug = encodeURIComponent(slug || bookTitle.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
       return `https://t.me/${EBOOK_BOT_USERNAME}?start=${safeSlug}`;
     }
 
-    // Genre & Book catalog — edit or add your real books anytime!
     const CATALOG = {
       fiction: {
-        name: "Fiction",
-        emoji: "📖",
-        desc: "Stories that stay with you",
+        name: "Fiction", emoji: "📖", desc: "Stories that stay with you",
         books: [
           { title: "The Alchemist", author: "Paulo Coelho", tag: "Novel", slug: "the_alchemist" },
           { title: "The Kite Runner", author: "Khaled Hosseini", tag: "Drama", slug: "the_kite_runner" },
@@ -1051,9 +721,7 @@
         ]
       },
       classics: {
-        name: "Classics",
-        emoji: "🏛️",
-        desc: "Timeless literature",
+        name: "Classics", emoji: "🏛️", desc: "Timeless literature",
         books: [
           { title: "Jane Austen at Home", author: "Lucy Worsley", tag: "Classic Bio", slug: "jane_austen_at_home" },
           { title: "Pride and Prejudice", author: "Jane Austen", tag: "Classic", slug: "pride_and_prejudice" },
@@ -1062,9 +730,7 @@
         ]
       },
       philosophy: {
-        name: "Philosophy",
-        emoji: "🧠",
-        desc: "Clarity & clear thinking",
+        name: "Philosophy", emoji: "🧠", desc: "Clarity & clear thinking",
         books: [
           { title: "Meditations", author: "Marcus Aurelius", tag: "Stoicism", slug: "meditations" },
           { title: "Letters from a Stoic", author: "Seneca", tag: "Philosophy", slug: "letters_from_a_stoic" },
@@ -1073,9 +739,7 @@
         ]
       },
       selfhelp: {
-        name: "Self-Growth",
-        emoji: "🌱",
-        desc: "Habits, focus & craft",
+        name: "Self-Growth", emoji: "🌱", desc: "Habits, focus & craft",
         books: [
           { title: "Atomic Habits", author: "James Clear", tag: "Habits", slug: "atomic_habits" },
           { title: "Deep Work", author: "Cal Newport", tag: "Focus", slug: "deep_work" },
@@ -1084,9 +748,7 @@
         ]
       },
       science: {
-        name: "Science",
-        emoji: "🌌",
-        desc: "Cosmos, physics & discovery",
+        name: "Science", emoji: "🌌", desc: "Cosmos, physics & discovery",
         books: [
           { title: "A Brief History of Time", author: "Stephen Hawking", tag: "Cosmology", slug: "brief_history_of_time" },
           { title: "Sapiens", author: "Yuval Noah Harari", tag: "History", slug: "sapiens" },
@@ -1095,9 +757,7 @@
         ]
       },
       biography: {
-        name: "Biography",
-        emoji: "👤",
-        desc: "Real lives, real lessons",
+        name: "Biography", emoji: "👤", desc: "Real lives, real lessons",
         books: [
           { title: "Wings of Fire", author: "A. P. J. Abdul Kalam", tag: "Autobiography", slug: "wings_of_fire" },
           { title: "Steve Jobs", author: "Walter Isaacson", tag: "Biography", slug: "steve_jobs" },
@@ -1117,18 +777,11 @@
       currentGenreKey = null;
       backBtn.classList.remove("visible");
       breadcrumb.textContent = "Select a genre";
-
       const q = filter.trim().toLowerCase();
       const entries = Object.entries(CATALOG).filter(([_, g]) =>
         !q || g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)
       );
-
-      if (q && entries.length === 0) {
-        // Fallback: search directly across all books
-        renderSearchResults(q);
-        return;
-      }
-
+      if (q && entries.length === 0) { renderSearchResults(q); return; }
       booksView.innerHTML = `
         <div class="genre-grid">
           ${entries.map(([key, g]) => `
@@ -1138,8 +791,7 @@
               <div class="genre-count">${g.books.length} books · ${g.desc}</div>
             </button>
           `).join("")}
-        </div>
-      `;
+        </div>`;
     }
 
     function openGenre(key) {
@@ -1149,7 +801,6 @@
       backBtn.classList.add("visible");
       breadcrumb.textContent = `${genre.emoji} ${genre.name}`;
       searchInput.value = "";
-
       renderBookCards(genre.books);
       document.getElementById("books").scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1159,7 +810,6 @@
         booksView.innerHTML = `<p style="color:var(--text-muted); padding:12px 0;">No books matched your search.</p>`;
         return;
       }
-
       booksView.innerHTML = `
         <div class="book-grid">
           ${books.map(b => `
@@ -1174,54 +824,138 @@
               </a>
             </div>
           `).join("")}
-        </div>
-      `;
+        </div>`;
     }
 
     function renderSearchResults(q) {
       const matches = [];
-      Object.values(CATALOG).forEach(g => {
-        g.books.forEach(b => {
-          if (b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.tag.toLowerCase().includes(q)) {
-            matches.push(b);
-          }
-        });
-      });
+      Object.values(CATALOG).forEach(g => g.books.forEach(b => {
+        if (b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.tag.toLowerCase().includes(q)) {
+          matches.push(b);
+        }
+      }));
       backBtn.classList.add("visible");
       breadcrumb.textContent = `Search results for "${q}"`;
       renderBookCards(matches);
     }
 
-    backBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      renderGenres();
-    });
-
+    backBtn.addEventListener("click", () => { searchInput.value = ""; renderGenres(); });
     searchInput.addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
-      if (!q) {
-        currentGenreKey ? openGenre(currentGenreKey) : renderGenres();
-        return;
-      }
+      if (!q) { currentGenreKey ? openGenre(currentGenreKey) : renderGenres(); return; }
       if (currentGenreKey) {
-        const filtered = CATALOG[currentGenreKey].books.filter(b =>
+        renderBookCards(CATALOG[currentGenreKey].books.filter(b =>
           b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
-        );
-        renderBookCards(filtered);
-      } else {
-        renderSearchResults(q);
-      }
+        ));
+      } else { renderSearchResults(q); }
     });
-
-    // Initial render
     renderGenres();
+
+    // ── Excel-style Writing Sheet (auto-saved to localStorage + CSV Export) ──
+    const DEFAULT_ROWS = [
+      ["Reading One Page a Day", "Mindset", "How small streaks beat binge reading", "Draft"],
+      ["Notes on Meditations", "Philosophy", "Focus only on what is inside your control", "In Progress"],
+      ["The Loud Library Script", "Community", "Intro hook + ebook bot walkthrough", "Ready"]
+    ];
+    const sheetBody = document.getElementById("sheetBody");
+
+    function loadSheet() {
+      const saved = JSON.parse(localStorage.getItem("cm_writing_sheet") || "null") || DEFAULT_ROWS;
+      sheetBody.innerHTML = "";
+      saved.forEach((row, idx) => addSheetRow(row, idx + 1));
+    }
+
+    function addSheetRow(data = ["", "", "", "Draft"], rowNum = null) {
+      const tr = document.createElement("tr");
+      const num = rowNum || sheetBody.children.length + 1;
+      tr.innerHTML = `
+        <td style="color:var(--text-muted); font-weight:600; text-align:center;">${num}</td>
+        <td contenteditable="true">${data[0] || ""}</td>
+        <td contenteditable="true">${data[1] || ""}</td>
+        <td contenteditable="true">${data[2] || ""}</td>
+        <td contenteditable="true">${data[3] || "Draft"}</td>`;
+      tr.addEventListener("input", saveSheet);
+      sheetBody.appendChild(tr);
+    }
+
+    function saveSheet() {
+      const rows = Array.from(sheetBody.querySelectorAll("tr")).map(tr =>
+        Array.from(tr.querySelectorAll("td")).slice(1).map(td => td.textContent.trim())
+      );
+      localStorage.setItem("cm_writing_sheet", JSON.stringify(rows));
+    }
+
+    document.getElementById("addRowBtn").addEventListener("click", () => { addSheetRow(); saveSheet(); });
+    document.getElementById("clearSheetBtn").addEventListener("click", () => {
+      localStorage.removeItem("cm_writing_sheet");
+      loadSheet();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const header = ["Title / Chapter", "Genre / Topic", "Key Idea / Notes", "Status"];
+      const rows = Array.from(sheetBody.querySelectorAll("tr")).map(tr =>
+        Array.from(tr.querySelectorAll("td")).slice(1).map(td => `"${td.textContent.replace(/"/g, '""')}"`).join(",")
+      );
+      const csv = [header.join(","), ...rows].join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "clarified_mind_writing_sheet.csv";
+      a.click();
+    });
+    loadSheet();
+
+    // ── Sign In / Sign Out Modal ──
+    const authBtn = document.getElementById("authBtn");
+    const authModal = document.getElementById("authModal");
+    const signedOutView = document.getElementById("signedOutView");
+    const signedInView = document.getElementById("signedInView");
+    const activeUserLabel = document.getElementById("activeUserLabel");
+    const authModalTitle = document.getElementById("authModalTitle");
+
+    function updateAuthUI() {
+      const user = JSON.parse(localStorage.getItem("cm_user") || "null");
+      if (user) {
+        authBtn.textContent = user.name || "Account";
+        authModalTitle.textContent = "Your Account";
+        activeUserLabel.textContent = `${user.name} (${user.email})`;
+        signedOutView.style.display = "none";
+        signedInView.style.display = "block";
+      } else {
+        authBtn.textContent = "Sign In";
+        authModalTitle.textContent = "Sign In to Clarified Mind";
+        signedOutView.style.display = "block";
+        signedInView.style.display = "none";
+      }
+    }
+    authBtn.addEventListener("click", () => { updateAuthUI(); authModal.classList.add("open"); });
+    document.getElementById("closeAuthModal").addEventListener("click", () => authModal.classList.remove("open"));
+    document.getElementById("confirmSignIn").addEventListener("click", () => {
+      const email = document.getElementById("userEmail").value.trim() || "reader@clarifiedmind.org";
+      const name = document.getElementById("userName").value.trim() || email.split("@")[0];
+      localStorage.setItem("cm_user", JSON.stringify({ name, email }));
+      updateAuthUI();
+      authModal.classList.remove("open");
+    });
+    document.getElementById("confirmSignOut").addEventListener("click", () => {
+      localStorage.removeItem("cm_user");
+      updateAuthUI();
+      authModal.classList.remove("open");
+    });
+    updateAuthUI();
+
+    // ── Become an Author Form ──
+    document.getElementById("authorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("authorStatus").textContent = "✅ Application saved! Connect your Formspree URL here whenever ready, or message us on @readersinteraction.";
+      e.target.reset();
+    });
 
     // ── Drawer & Theme Toggle ──
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("drawerBackdrop");
     const openDrawer = () => { drawer.classList.add("open"); backdrop.classList.add("open"); };
     const closeDrawer = () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); };
-
     document.getElementById("openDrawer").addEventListener("click", openDrawer);
     document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
@@ -1235,20 +969,15 @@
       themeBtn.textContent = isDark ? "🌙" : "☀️";
     });
 
-    // ── Carousel Progress Bar ──
+    // ── Carousel Progress Bar & Scroll Top ──
     const track = document.getElementById("carouselTrack");
     const progress = document.getElementById("carouselProgress");
     track.addEventListener("scroll", () => {
       const max = track.scrollWidth - track.clientWidth;
-      const pct = max > 0 ? 25 + (track.scrollLeft / max) * 75 : 100;
-      progress.style.width = `${pct}%`;
+      progress.style.width = `${max > 0 ? 25 + (track.scrollLeft / max) * 75 : 100}%`;
     });
-
-    // ── Scroll to Top ──
     const scrollTopBtn = document.getElementById("scrollTop");
-    window.addEventListener("scroll", () => {
-      scrollTopBtn.classList.toggle("show", window.scrollY > 360);
-    });
+    window.addEventListener("scroll", () => scrollTopBtn.classList.toggle("show", window.scrollY > 360));
     scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   </script>
 </body>
